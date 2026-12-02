@@ -34,10 +34,10 @@ name: Spec drift
 # deciding which container owns a line between two open content columns, which
 # the block/container guide's trap 11 teaches - arrived with every gate green (#98).
 #
-# check-spec-review.mjs also re-checks, against THIS fresh checkout, that the
-# clause inventory and the generated views still hold what the rules registry
-# holds. That question is about the spec as it stands, not about the pin, so the
-# offline run over the pinned copy cannot answer it.
+# Since the 0.2 spec, the watched documents are the source files listed in
+# test/skill-02-sources.json, and check-02-source-review.mjs compares them (the
+# same check `npm run spec:check` runs against the pin). The 0.1 checker
+# check-spec-review.mjs reads resources/spec/, which carve main no longer has.
 
 # A drift verdict files or updates ONE tracking issue and the run stays green:
 # upstream moving is work for a person, not a defect of this repo (ruling 1 of
@@ -108,13 +108,13 @@ jobs:
         id: review
         run: |
           set +e -u
-          node scripts/check-spec-review.mjs carve-spec 2>&1 | sed 's#carve-spec/##' | tee /tmp/spec-review.txt
+          node scripts/check-02-source-review.mjs carve-spec 2>&1 | tee /tmp/spec-review.txt
           status="${PIPESTATUS[0]}"
           echo "status=$status" >> "$GITHUB_OUTPUT"
           case "$status" in
             0) ;;
             3) echo "::warning::a watched spec document changed at carve main; the skill has not been read against it" ;;
-            *) echo "::error::check-spec-review.mjs exited $status, so it could not compare the ledgers"; exit 1 ;;
+            *) echo "::error::check-02-source-review.mjs exited $status, so it could not compare the sources"; exit 1 ;;
           esac
 
       # The spec pin and the ENGINE are two different pins, and both can fall
@@ -222,7 +222,7 @@ jobs:
               echo
             fi
             if $moved; then
-              changed="$(sed -n 's/^\(.*\): [0-9]* [a-z]*(s) moved since the skill was last read against them:$/\1/p' /tmp/spec-review.txt)"
+              changed="$(sed -n 's/^\(.*\): changed; re-read the affected skill reference$/\1/p' /tmp/spec-review.txt)"
               echo "### Read the skill against the changed spec documents"
               echo
               echo "These watched documents changed at carve main since the skill was last"

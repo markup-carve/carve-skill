@@ -66,7 +66,7 @@ An admonition.
 :::
 ````
 
-Backtick fences make code. A language follows the opener without a space. Colon fences make divs; `::: |` and `::: \` are line-preserving forms. A div name may touch the colons (`:::note`), but `fmt` writes the spaced `::: note`, so write that. A raw HTML fence uses ` ```=html ` and renders raw only when allowed by the host. Comment blocks use `%%%`.
+Backtick fences make code. A language follows the opener without a space. Colon fences make divs; `::: |` and `::: \` are line-preserving forms. A div name may touch the colons (`:::note`), but `fmt` writes the spaced `::: note`, so write that. A raw HTML fence uses ` ```=html ` and renders raw only when allowed by the host. Comment blocks use `%%%`. Line numbers and highlights are ordinary attributes on the block, `{.line-numbers data-line-start=10 data-highlight=1,3-5}`; the host reads them (C2-H-211 to C2-H-213).
 
 ## Tables and captions
 
@@ -76,7 +76,7 @@ Backtick fences make code. A language follows the opener without a space. Colon 
 ^ Inventory
 ```
 
-`|=` marks a header cell; the brace prefix holds alignment. A GFM separator row is data in 0.2. Captions follow an eligible table, image, code, or math block. A caption continues only on lines indented past its `^`; an unindented line starts the next block. See the [table rules](../spec/spec/0.2/syntax-blocks.md#tables) for spans, attributes, and delimited CSV or TSV tables.
+`|=` marks a header cell; the brace prefix holds alignment. A GFM separator row is data in 0.2. `{header-rows=N}` on a pipe table puts its first N rows in the head (C2-B-186). Captions follow an eligible table, image, code, or math block. A caption continues only on lines indented past its `^`; an unindented line starts the next block. See the [table rules](../spec/spec/0.2/syntax-blocks.md#tables) for spans, attributes, and delimited CSV or TSV tables.
 
 ## Attributes, definitions, includes
 
@@ -89,7 +89,7 @@ An introduction.
 Read [guide][].
 ```
 
-Attribute lines attach forward without an intervening blank line. Reference definitions require their own block boundary. A link definition may put its title or attribute block on one line indented below it, and an abbreviation expansion continues on indented lines. An include looks like `{{ chapter.crv #intro }}` and expands only when the host enables a resolver and root. See [includes](../spec/spec/0.2/includes.md).
+Attribute lines attach forward without an intervening blank line. Reference definitions require their own block boundary. A link definition may put its title or attribute block on one line indented below it, and an abbreviation expansion continues on indented lines. An include looks like `{{ chapter.crv #intro }}` and expands only when the host enables a resolver and root. `{{ #intro }}` with no path is reserved: it renders as text and lint reports `reserved-syntax`. See [includes](../spec/spec/0.2/includes.md).
 
 ## Snippets
 

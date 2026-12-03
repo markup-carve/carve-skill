@@ -42,7 +42,7 @@
     "lintRules": "spec/0.2/data/lint-rules.json"
   },
   "testedEngine": "@markup-carve/carve",
-  "testedRevision": "41bd873c70f0abca8432e9a9ef08cb21775be33a",
+  "testedRevision": "c09f4250a541ad80d8aff0028860c839b2504006",
   "features": {
     "plus_is_text": {
       "clause": "C2-B-059",

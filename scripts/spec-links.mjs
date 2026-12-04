@@ -5,10 +5,12 @@ import { fileURLToPath } from 'node:url'
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim()
-const pin = git('ls-tree', 'HEAD', 'spec').split(/\s+/)[2]
+const pin = git('ls-files', '--stage', '--', 'spec').split(/\s+/)[1]
 if (!/^[0-9a-f]{40}$/.test(pin)) throw new Error('missing spec gitlink')
-const tag = git('-C', 'spec', 'describe', '--tags', '--exact-match', pin)
-const base = `https://github.com/markup-carve/carve/blob/${tag}/`
+let ref
+try { ref = git('-C', 'spec', 'describe', '--tags', '--exact-match', pin) }
+catch { ref = pin }
+const base = `https://github.com/markup-carve/carve/blob/${ref}/`
 const pages = readdirSync(join(root, 'references'))
   .filter((name) => name.endsWith('.md'))
   .map((name) => join(root, 'references', name))
@@ -22,14 +24,14 @@ function slug(heading) {
 
 function verifyTarget(path, anchor) {
   if (!targets.has(path)) {
-    try { targets.set(path, git('-C', 'spec', 'show', `${tag}:${path}`)) }
+    try { targets.set(path, git('-C', 'spec', 'show', `${ref}:${path}`)) }
     catch { targets.set(path, null) }
   }
   const body = targets.get(path)
-  if (body === null) return `missing ${path} at ${tag}`
+  if (body === null) return `missing ${path} at ${ref}`
   if (!anchor) return null
   const headings = [...body.matchAll(/^#{1,6}\s+(.+)$/gm)].map((match) => slug(match[1]))
-  return headings.includes(anchor) ? null : `missing #${anchor} in ${path} at ${tag}`
+  return headings.includes(anchor) ? null : `missing #${anchor} in ${path} at ${ref}`
 }
 
 for (const page of pages) {
@@ -42,12 +44,12 @@ for (const page of pages) {
     })
   if (updated !== original) {
     if (process.argv.includes('--write')) writeFileSync(page, updated)
-    else failures.push(`${page}: spec links do not use pinned tag ${tag}`)
+    else failures.push(`${page}: spec links do not use pinned ref ${ref}`)
   }
 }
 if (failures.length) {
   process.stderr.write(`${failures.join('\n')}\n`)
   process.exitCode = 1
 } else {
-  process.stdout.write(`Spec links match ${tag}; all targets and anchors exist.\n`)
+  process.stdout.write(`Spec links match ${ref}; all targets and anchors exist.\n`)
 }

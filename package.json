@@ -23,6 +23,7 @@
   "files": [
     "SKILL.md",
     "agents",
+    "docs",
     "references",
     "scripts/check-installed-version.mjs"
   ],

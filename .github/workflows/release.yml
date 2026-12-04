@@ -154,7 +154,11 @@ jobs:
       # also survive `fmt --check`: lint accepts lenient spellings the formatter
       # rewrites, so a clean lint says nothing about this (#129).
       - run: npm run lint:examples
+        env:
+          CARVE_CLI: ${{ github.workspace }}/node_modules/@markup-carve/carve/dist/cli.js
       - run: npm run fmt:examples
+        env:
+          CARVE_CLI: ${{ github.workspace }}/node_modules/@markup-carve/carve/dist/cli.js
 
   tag:
     name: Create the tag

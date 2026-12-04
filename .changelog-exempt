@@ -1,0 +1,2 @@
+# Merges left out of the CHANGELOG on purpose, one per line as `<number>: <reason>`.
+255: the changelog entry of #254 and a fix in the spec link test

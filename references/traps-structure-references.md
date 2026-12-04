@@ -12,6 +12,8 @@ A reference definition starts at a block boundary. One line indented below a lin
 
 `[^note]` refers to a footnote definition. Captions begin `^ ` after an eligible figure, table, code block, or math block. A caption continues only on lines indented past its `^`, as a heading does; an unindented line starts the next block, and a second `^` line directly below a caption is text that `unattached-caption` reports. Inspect generated HTML for note placement and caption numbering. See [HTML footnotes](../spec/spec/0.2/html.md#footnotes) and [block captions](../spec/spec/0.2/syntax-blocks.md#captions).
 
+When a registered extension claims a captioned code block, the caption stays with the extension node and its `<figure>` (C2-X-082). Check the rendered figure and cross-reference when an extension changes the block's output.
+
 ## Attributes and cells
 
 An attribute line sits immediately before its target; an inline attribute block follows its inline target. Cell alignment uses brace prefixes. Semantic span keys such as `kbd`, `abbr`, and `time` can change the HTML element, so verify the resulting tree and HTML. See [HTML attributes](../spec/spec/0.2/html.md#attributes).

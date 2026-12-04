@@ -6,7 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-## [0.2.0] - 2026-11-27
+## [0.2.0] - 2026-12-04
 
 The skill teaches Carve 0.2, checked against carve-js 0.2.
 
@@ -23,6 +23,7 @@ The skill teaches Carve 0.2, checked against carve-js 0.2.
 - The extensions reference teaches the inline and block spoiler forms and their fallback when the extension is off (#242).
 - The guidance was reviewed against the 0.2 spec: captions and terms continue only on indented lines, link and abbreviation definitions take indented lines, and migration notices are off unless `lint --upgrade` (#235, #240, #243).
 - The references teach snippets, leaf extension lines, glued div names and notes with an empty body (#250).
+- The release guidance uses the published 0.2.0 engine and spec tag, and explains captions on extension-claimed code fences and escaped list markers in multiline image alt text (#252).
 
 ## [0.1.9] - 2026-11-12
 

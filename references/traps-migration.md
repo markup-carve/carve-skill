@@ -6,7 +6,7 @@ Work on a copy. With the 0.2 CLI (`npm i -g @markup-carve/carve@^0.2`), run `car
 
 Migration notices (the `deprecated-` rules, `thematic-break-spelling`, `continuation-reading-changed` and the other rules whose catalog default is `upgrade`) are off for a 0.2 document. Run `lint --upgrade FILE` on the 0.1 source before upgrading it, or keep `carve: 0.1` in its frontmatter until it is upgraded; a clean default lint does not show what 0.2 reads differently. The `djot-` rules are off even then: only `--rules` turns them on, by id (C2-W-156).
 
-Look first at block boundaries, `+` lines, list tightness, thematic breaks, fences, table headers, inline delimiters, and raw HTML. Update integrations separately: on carve-js `main` the package root `@markup-carve/carve` is the 0.2 API, and `docs/api.md` maps each 0.1 call. Stored ASTs need the 2.0 schema or `migrateTree`.
+Look first at block boundaries, `+` lines, list tightness, thematic breaks, fences, table headers, inline delimiters, and raw HTML. Update integrations separately: in the published 0.2.0 engine the package root `@markup-carve/carve` is the 0.2 API, and its `docs/api.md` maps each 0.1 call. Stored ASTs need the 2.0 schema or `migrateTree`.
 
 ## Worked 0.2 example
 

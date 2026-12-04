@@ -21,6 +21,8 @@ This card summarizes the `main` [block](../spec/spec/0.2/syntax-blocks.md) and [
 
 Bare `_`, `~`, and `=` are literal. Braces also supply unambiguous emphasis and strong inside words. Escape ASCII punctuation with a backslash when it should be text. A code span preserves its contents. See the [inline chapter](../spec/spec/0.2/syntax-inline.md) for pairing, references, symbols, citations, and typography.
 
+In multiline image alt text, escape a list marker with content at the start of each later line so the writer preserves it as text (C2-W-097).
+
 ## Blocks
 
 ```crv

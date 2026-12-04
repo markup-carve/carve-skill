@@ -92,5 +92,6 @@ test('capability probes identify the installed engine revision', () => {
   const lock = JSON.parse(readFileSync(join(root, 'package-lock.json'), 'utf8'))
   const installed = lock.packages['node_modules/@markup-carve/carve']
   assert.equal(capabilities.testedEngine, '@markup-carve/carve')
-  assert.equal(capabilities.testedRevision, installed.resolved.split('#')[1])
+  assert.equal(capabilities.testedRevision, installed.version)
+  assert.equal(installed.resolved, `https://registry.npmjs.org/@markup-carve/carve/-/carve-${installed.version}.tgz`)
 })

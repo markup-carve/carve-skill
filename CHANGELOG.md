@@ -22,8 +22,7 @@ The skill teaches Carve 0.2, checked against carve-js 0.2.
 - The 0.2 skill explains `headingShift`, which replaces the removed `headingLevelShift()` extension (#241).
 - The extensions reference teaches the inline and block spoiler forms and their fallback when the extension is off (#242).
 - The guidance was reviewed against the 0.2 spec: captions and terms continue only on indented lines, link and abbreviation definitions take indented lines, and migration notices are off unless `lint --upgrade` (#235, #240, #243).
-
-**Full Changelog**: https://github.com/markup-carve/carve-skill/compare/0.1.9...0.2.0
+- The references teach snippets, leaf extension lines, glued div names and notes with an empty body (#250).
 
 ## [0.1.9] - 2026-11-12
 

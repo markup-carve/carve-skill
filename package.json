@@ -39,7 +39,7 @@
     "samples:check": "node scripts/check-samples.mjs"
   },
   "devDependencies": {
-    "@markup-carve/carve": "github:markup-carve/carve-js#42644b716ea55e55842953a2733fcccfea3718b6",
+    "@markup-carve/carve": "github:markup-carve/carve-js#c09f4250a541ad80d8aff0028860c839b2504006",
     "gpt-tokenizer": "4.0.0"
   }
 }

@@ -18,6 +18,7 @@ Read [syntax](references/syntax.md) for source forms. Use the focused [foundatio
 - A list marker needs content. `+` is ordinary text in 0.2; indent later blocks to the item's content column. List tightness follows blank lines between items.
 - A thematic break is `***`. Use backtick code fences and native `|=` table headers; GFM separator rows are data.
 - Attribute lines precede the block they decorate without a blank line. Cell alignment uses a brace prefix such as `|={>}`.
+- `::name[label]{attrs}` alone on a line is a block extension, such as an embed. `{$name}: value` at column 0 defines a snippet; `{{ $name }}` uses it.
 - Raw HTML is escaped by default. Includes need a resolver and an allowed root.
 
 ## Validate

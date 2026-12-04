@@ -66,7 +66,7 @@ An admonition.
 :::
 ````
 
-Backtick fences make code. A language follows the opener without a space. Colon fences make divs; `::: |` and `::: \` are line-preserving forms. A raw HTML fence uses ` ```=html ` and renders raw only when allowed by the host. Comment blocks use `%%%`.
+Backtick fences make code. A language follows the opener without a space. Colon fences make divs; `::: |` and `::: \` are line-preserving forms. A div name may touch the colons (`:::note`), but `fmt` writes the spaced `::: note`, so write that. A raw HTML fence uses ` ```=html ` and renders raw only when allowed by the host. Comment blocks use `%%%`. Line numbers and highlights are ordinary attributes on the block, `{.line-numbers data-line-start=10 data-highlight=1,3-5}`; the host reads them (C2-H-211 to C2-H-213).
 
 ## Tables and captions
 
@@ -76,7 +76,7 @@ Backtick fences make code. A language follows the opener without a space. Colon 
 ^ Inventory
 ```
 
-`|=` marks a header cell; the brace prefix holds alignment. A GFM separator row is data in 0.2. Captions follow an eligible table, image, code, or math block. A caption continues only on lines indented past its `^`; an unindented line starts the next block. See the [table rules](../spec/spec/0.2/syntax-blocks.md#tables) for spans, attributes, and delimited CSV or TSV tables.
+`|=` marks a header cell; the brace prefix holds alignment. A GFM separator row is data in 0.2. `{header-rows=N}` on a pipe table puts its first N rows in the head (C2-B-186). Captions follow an eligible table, image, code, or math block. A caption continues only on lines indented past its `^`; an unindented line starts the next block. See the [table rules](../spec/spec/0.2/syntax-blocks.md#tables) for spans, attributes, and delimited CSV or TSV tables.
 
 ## Attributes, definitions, includes
 
@@ -89,7 +89,49 @@ An introduction.
 Read [guide][].
 ```
 
-Attribute lines attach forward without an intervening blank line. Reference definitions require their own block boundary. A link definition may put its title or attribute block on one line indented below it, and an abbreviation expansion continues on indented lines. An include looks like `{{ chapter.crv #intro }}` and expands only when the host enables a resolver and root. See [includes](../spec/spec/0.2/includes.md).
+Attribute lines attach forward without an intervening blank line. Reference definitions require their own block boundary. A link definition may put its title or attribute block on one line indented below it, and an abbreviation expansion continues on indented lines. An include looks like `{{ chapter.crv #intro }}` and expands only when the host enables a resolver and root. `{{ #intro }}` with no path is reserved: it renders as text and lint reports `reserved-syntax`. See [includes](../spec/spec/0.2/includes.md).
+
+## Snippets
+
+```crv
+{$ver}: 0.2.0
+
+Install {{ $ver }} today.
+
+{{ $ver }}
+```
+```html
+<p>Install 0.2.0 today.</p>
+<p>0.2.0</p>
+```
+
+A snippet definition is one line at column 0 outside every container: `{$name}:`, one space, and a one-line inline value. A name starts with an ASCII letter, digit or `_` and continues with those and `-`. Attributes go in the marker (`{$rel .badge}: ...`); an id there makes the line text. `{{ $name }}` needs one or more spaces on each side, copies the value inline, and alone on its line becomes its own paragraph, so a bare `{{ $name }}` line is a snippet use, never an include. Lint reports unknown, unused and duplicate names. See [snippets](../spec/spec/0.2/syntax-blocks.md) (C2-B-236, C2-B-237, C2-I-128).
+
+## Extension lines and names
+
+```crv
+See :badge[New].
+
+::youtube[dQw4w9WgXcQ]{title=Talk width=640}
+```
+```html
+<p>See <span class="ext-badge">New</span>.</p>
+<div class="ext-youtube" title="Talk" width="640">dQw4w9WgXcQ</div>
+```
+
+A line holding only `::name[label]` and glued attribute blocks is a leaf extension line: a block of its own for content with no body, such as a video, map or widget. It stands wherever a block may start, in containers too, and takes an attribute line above it. Under paragraph text it is a lazy line and stays text, so put a blank line before it. Without a registered extension the core writes a `<div class="ext-name">` holding the label; a host extension decides the real output (see [extensions](extensions.md)). Use a `::: name` div when the content has blocks.
+
+An extension name never ends in `-` or `_`, so `:a-[x]` is text. No inline extension starts directly behind a colon: `std::vec[0]` is text, and `\::name[x]` gives a literal colon before an extension. An empty `{}` behind the bracket adds nothing, and `fmt` drops it. See C2-B-238, C2-B-239, and C2-I-094.
+
+## Notes
+
+```crv
+Text.[^1]
+
+[^1]: {%%}
+```
+
+A note marker needs content on its line. For a note with no text, write an empty braced comment, `{%%}`: it renders nothing and keeps the reference resolved. An imported note whose only content was its backlink gets the same body (C2-M-063).
 
 ## Frontmatter and metadata blocks
 

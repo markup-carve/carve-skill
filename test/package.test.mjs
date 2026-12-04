@@ -32,6 +32,43 @@ test('every local Markdown link in shipped documentation resolves', () => {
   assert.deepEqual(missing, [])
 })
 
+test('packed skill has no links outside its installed bundle', () => {
+  const destination = mkdtempSync(join(tmpdir(), 'carve-skill-pack-'))
+  const packed = spawnSync('npm', ['pack', '--silent', '--pack-destination', destination], {
+    cwd: root,
+    encoding: 'utf8',
+  })
+  assert.equal(packed.status, 0, packed.stderr)
+  const archive = join(destination, packed.stdout.trim().split('\n').at(-1))
+  const unpacked = spawnSync('tar', ['-xzf', archive, '-C', destination], { encoding: 'utf8' })
+  assert.equal(unpacked.status, 0, unpacked.stderr)
+  const bundle = join(destination, 'package')
+  const documents = ['SKILL.md', ...readdirSync(join(bundle, 'references'))
+    .filter((name) => name.endsWith('.md'))
+    .map((name) => `references/${name}`)]
+  const broken = []
+  for (const document of documents) {
+    const source = readFileSync(join(bundle, document), 'utf8')
+    for (const match of source.matchAll(/\[[^\]]*\]\((?!https?:|#)([^)]+)\)/g)) {
+      const target = match[1].split('#')[0]
+      if (!target || !/\.(?:md|json)$/.test(target)) continue
+      const resolved = resolve(dirname(join(bundle, document)), target)
+      if (!resolved.startsWith(`${bundle}/`) || !existsSync(resolved)) {
+        broken.push(`${document} -> ${match[1]}`)
+      }
+    }
+  }
+  assert.deepEqual(broken, [])
+})
+
+test('published spec links target existing files and anchors at the spec pin', () => {
+  const check = spawnSync(process.execPath, [join(root, 'scripts', 'spec-links.mjs')], {
+    cwd: root,
+    encoding: 'utf8',
+  })
+  assert.equal(check.status, 0, check.stderr)
+})
+
 test('the published bundle includes the complete reference directory', () => {
   assert.ok(shipped.includes('SKILL.md'))
   assert.ok(shipped.includes('references'))

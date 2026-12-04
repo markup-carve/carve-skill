@@ -1,6 +1,6 @@
 # Carve 0.2 syntax
 
-This card summarizes the `main` [block](../spec/spec/0.2/syntax-blocks.md) and [inline](../spec/spec/0.2/syntax-inline.md) chapters. The chapters decide edge cases. The 0.2 [cheat sheet](../spec/docs/cheatsheet.md) is the short upstream card.
+This card summarizes the `main` [block](https://github.com/markup-carve/carve/blob/0.2.0/spec/0.2/syntax-blocks.md) and [inline](https://github.com/markup-carve/carve/blob/0.2.0/spec/0.2/syntax-inline.md) chapters. The chapters decide edge cases. The 0.2 [cheat sheet](https://github.com/markup-carve/carve/blob/0.2.0/docs/cheatsheet.md) is the short upstream card.
 
 ## Inline
 
@@ -19,7 +19,7 @@ This card summarizes the `main` [block](../spec/spec/0.2/syntax-blocks.md) and [
 | Attribute span | `[text]{.class}` |
 | Raw HTML | `` `<b>x</b>`{=html} ``; host must enable it |
 
-Bare `_`, `~`, and `=` are literal. Braces also supply unambiguous emphasis and strong inside words. Escape ASCII punctuation with a backslash when it should be text. A code span preserves its contents. See the [inline chapter](../spec/spec/0.2/syntax-inline.md) for pairing, references, symbols, citations, and typography.
+Bare `_`, `~`, and `=` are literal. Braces also supply unambiguous emphasis and strong inside words. Escape ASCII punctuation with a backslash when it should be text. A code span preserves its contents. See the [inline chapter](https://github.com/markup-carve/carve/blob/0.2.0/spec/0.2/syntax-inline.md) for pairing, references, symbols, citations, and typography.
 
 In multiline image alt text, escape a list marker with content at the start of each later line so the writer preserves it as text (C2-W-097).
 
@@ -54,7 +54,7 @@ A heading may also use `#` through `######`. Most block openers need a blank lin
 : Definition
 ```
 
-A list item needs text or a block on the marker line. Indent later blocks to the item's content column. A `::` term continues only on lines indented past its mark. A blank line between items makes the list loose. Ordered markers include decimal, alphabetic, and Roman styles; use the [block chapter](../spec/spec/0.2/syntax-blocks.md) for start and style rules. `+` has no attachment role.
+A list item needs text or a block on the marker line. Indent later blocks to the item's content column. A `::` term continues only on lines indented past its mark. A blank line between items makes the list loose. Ordered markers include decimal, alphabetic, and Roman styles; use the [block chapter](https://github.com/markup-carve/carve/blob/0.2.0/spec/0.2/syntax-blocks.md) for start and style rules. `+` has no attachment role.
 
 ## Fences and divs
 
@@ -78,7 +78,7 @@ Backtick fences make code. A language follows the opener without a space. Colon 
 ^ Inventory
 ```
 
-`|=` marks a header cell; the brace prefix holds alignment. A GFM separator row is data in 0.2. `{header-rows=N}` on a pipe table puts its first N rows in the head (C2-B-186). Captions follow an eligible table, image, code, or math block. A caption continues only on lines indented past its `^`; an unindented line starts the next block. See the [table rules](../spec/spec/0.2/syntax-blocks.md#tables) for spans, attributes, and delimited CSV or TSV tables.
+`|=` marks a header cell; the brace prefix holds alignment. A GFM separator row is data in 0.2. `{header-rows=N}` on a pipe table puts its first N rows in the head (C2-B-186). Captions follow an eligible table, image, code, or math block. A caption continues only on lines indented past its `^`; an unindented line starts the next block. See the [table rules](https://github.com/markup-carve/carve/blob/0.2.0/spec/0.2/syntax-blocks.md#tables) for spans, attributes, and delimited CSV or TSV tables.
 
 ## Attributes, definitions, includes
 
@@ -91,7 +91,7 @@ An introduction.
 Read [guide][].
 ```
 
-Attribute lines attach forward without an intervening blank line. Reference definitions require their own block boundary. A link definition may put its title or attribute block on one line indented below it, and an abbreviation expansion continues on indented lines. An include looks like `{{ chapter.crv #intro }}` and expands only when the host enables a resolver and root. `{{ #intro }}` with no path is reserved: it renders as text and lint reports `reserved-syntax`. See [includes](../spec/spec/0.2/includes.md).
+Attribute lines attach forward without an intervening blank line. Reference definitions require their own block boundary. A link definition may put its title or attribute block on one line indented below it, and an abbreviation expansion continues on indented lines. An include looks like `{{ chapter.crv #intro }}` and expands only when the host enables a resolver and root. `{{ #intro }}` with no path is reserved: it renders as text and lint reports `reserved-syntax`. See [includes](https://github.com/markup-carve/carve/blob/0.2.0/spec/0.2/includes.md).
 
 ## Snippets
 
@@ -107,7 +107,7 @@ Install {{ $ver }} today.
 <p>0.2.0</p>
 ```
 
-A snippet definition is one line at column 0 outside every container: `{$name}:`, one space, and a one-line inline value. A name starts with an ASCII letter, digit or `_` and continues with those and `-`. Attributes go in the marker (`{$rel .badge}: ...`); an id there makes the line text. `{{ $name }}` needs one or more spaces on each side, copies the value inline, and alone on its line becomes its own paragraph, so a bare `{{ $name }}` line is a snippet use, never an include. Lint reports unknown, unused and duplicate names. See [snippets](../spec/spec/0.2/syntax-blocks.md) (C2-B-236, C2-B-237, C2-I-128).
+A snippet definition is one line at column 0 outside every container: `{$name}:`, one space, and a one-line inline value. A name starts with an ASCII letter, digit or `_` and continues with those and `-`. Attributes go in the marker (`{$rel .badge}: ...`); an id there makes the line text. `{{ $name }}` needs one or more spaces on each side, copies the value inline, and alone on its line becomes its own paragraph, so a bare `{{ $name }}` line is a snippet use, never an include. Lint reports unknown, unused and duplicate names. See [snippets](https://github.com/markup-carve/carve/blob/0.2.0/spec/0.2/syntax-blocks.md) (C2-B-236, C2-B-237, C2-I-128).
 
 ## Extension lines and names
 
@@ -152,7 +152,7 @@ author: Ada
 Text.
 ````
 
-Line 1 may open frontmatter with a bare `---`. After line 1, `---` glued to a format word (`yaml`, `toml`, `json`) opens a metadata block only at column 0 at the top level, after a blank line or an attribute line; a bare `---`, an indented opener and one inside a container stay text. The payload is opaque and renders nothing. `{#id}` above it is a lookup key, not a link target. Attribute lines that start on line 1 and sit directly above a typed opener make it the document frontmatter. A missing closer runs to the end of the document and reports `unclosed-frontmatter`. Only the line-1 block declares `carve-version`. See [frontmatter](../spec/spec/0.2/syntax-blocks.md#frontmatter) (C2-B-232, C2-B-233) and the [metadata blocks page](../spec/docs/metadata-blocks.md).
+Line 1 may open frontmatter with a bare `---`. After line 1, `---` glued to a format word (`yaml`, `toml`, `json`) opens a metadata block only at column 0 at the top level, after a blank line or an attribute line; a bare `---`, an indented opener and one inside a container stay text. The payload is opaque and renders nothing. `{#id}` above it is a lookup key, not a link target. Attribute lines that start on line 1 and sit directly above a typed opener make it the document frontmatter. A missing closer runs to the end of the document and reports `unclosed-frontmatter`. Only the line-1 block declares `carve-version`. See [frontmatter](https://github.com/markup-carve/carve/blob/0.2.0/spec/0.2/syntax-blocks.md#frontmatter) (C2-B-232, C2-B-233) and the [metadata blocks page](https://github.com/markup-carve/carve/blob/0.2.0/docs/metadata-blocks.md).
 
 ## Changed in 0.2
 

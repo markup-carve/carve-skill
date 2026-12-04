@@ -35,6 +35,8 @@
     "context:measure": "node scripts/measure-context.mjs",
     "version:check": "node scripts/check-installed-version.mjs",
     "spec:check": "node scripts/check-02-source-review.mjs",
+    "spec:links": "node scripts/spec-links.mjs",
+    "spec:links:write": "node scripts/spec-links.mjs --write",
     "spec:review": "node scripts/check-02-source-review.mjs --write",
     "samples:check": "node scripts/check-samples.mjs"
   },

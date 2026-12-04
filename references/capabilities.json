@@ -1,10 +1,10 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "dialect": "Carve 0.2 freeze candidate",
-  "status": "development on main; not released",
-  "spec": "markup-carve/carve main spec/0.2",
-  "referenceEngine": "markup-carve/carve-js main",
-  "cli": "node dist/cli.js (installed name carve)",
+  "dialect": "Carve 0.2.0",
+  "status": "released 2026-12-04",
+  "spec": "markup-carve/carve tag 0.2.0 spec/0.2",
+  "referenceEngine": "@markup-carve/carve 0.2.0",
+  "cli": "carve (installed package @markup-carve/carve 0.2.0)",
   "api": "@markup-carve/carve (package root); entries ./node, ./import, ./export, ./extensions",
   "html": true,
   "carveWriter": true,
@@ -42,7 +42,7 @@
     "lintRules": "spec/0.2/data/lint-rules.json"
   },
   "testedEngine": "@markup-carve/carve",
-  "testedRevision": "c09f4250a541ad80d8aff0028860c839b2504006",
+  "testedRevision": "0.2.0",
   "features": {
     "plus_is_text": {
       "clause": "C2-B-059",

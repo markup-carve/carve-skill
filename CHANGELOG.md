@@ -14,6 +14,10 @@ The skill teaches Carve 0.2, checked against carve-js 0.2.
 
 - The skill teaches the Carve 0.2 syntax and no longer the 0.1 dialect. A released 0.1 `carve` command reads documents written with it differently (#225, #231, #246).
 
+### Fixes
+
+- Links from the references to the specification work in an installed skill (#254).
+
 ### Improvements
 
 - The CLI is `carve` and the library is the package root `@markup-carve/carve`, with the `/import`, `/export` and `/extensions` entries; the install lines use `npm i -g @markup-carve/carve@^0.2` (#226).

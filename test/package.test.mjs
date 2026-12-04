@@ -43,9 +43,8 @@ test('packed skill has no links outside its installed bundle', () => {
   const unpacked = spawnSync('tar', ['-xzf', archive, '-C', destination], { encoding: 'utf8' })
   assert.equal(unpacked.status, 0, unpacked.stderr)
   const bundle = join(destination, 'package')
-  const documents = ['SKILL.md', ...readdirSync(join(bundle, 'references'))
+  const documents = readdirSync(bundle, { recursive: true })
     .filter((name) => name.endsWith('.md'))
-    .map((name) => `references/${name}`)]
   const broken = []
   for (const document of documents) {
     const source = readFileSync(join(bundle, document), 'utf8')

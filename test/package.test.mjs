@@ -49,12 +49,23 @@ test('packed skill has no links outside its installed bundle', () => {
   const broken = []
   for (const document of documents) {
     const source = readFileSync(join(bundle, document), 'utf8')
-    for (const match of source.matchAll(/\[[^\]]*\]\((?!https?:|#)([^)]+)\)/g)) {
-      const target = match[1].split('#')[0]
-      if (!target || !/\.(?:md|json)$/.test(target)) continue
-      const resolved = resolve(dirname(join(bundle, document)), target)
-      if (!resolved.startsWith(`${bundle}/`) || !existsSync(resolved)) {
-        broken.push(`${document} -> ${match[1]}`)
+    let fence = null
+    for (const line of source.split('\n')) {
+      const marker = line.match(/^\s*(`{3,}|~{3,})/)
+      if (marker) {
+        if (fence === null) fence = marker[1][0]
+        else if (marker[1][0] === fence) fence = null
+        continue
+      }
+      if (fence !== null) continue
+      const prose = line.replace(/(`+)[^\n]*?\1/g, '')
+      for (const match of prose.matchAll(/\[[^\]]*\]\((?!https?:|#)([^)]+)\)/g)) {
+        const target = match[1].split('#')[0]
+        if (!target || /^[a-z][a-z\d+.-]*:/i.test(target)) continue
+        const resolved = resolve(dirname(join(bundle, document)), target)
+        if (!resolved.startsWith(`${bundle}/`) || !existsSync(resolved)) {
+          broken.push(`${document} -> ${match[1]}`)
+        }
       }
     }
   }

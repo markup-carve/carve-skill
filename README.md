@@ -31,7 +31,3 @@ carve render hello.crv
 - [Validation guide](references/validation.md)
 - [Migration guide](references/traps-migration.md)
 - [Maintainer checks](docs/maintaining.md)
-
-## License
-
-[MIT](LICENSE).

@@ -10,11 +10,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixes
 
-- Checked the authoring examples against the Carve 0.2.1 release cut.
+- The skill text, examples and option names match the Carve 0.2.1 spec: long arrows, `<==>`, literal `<=>` and AST 3.0 (#258, #261).
 
 ### Improvements
 
-- Update the skill validation engine to Carve 0.2.1.
+- Update the skill validation engine to Carve 0.2.1 (#260).
 
 
 ## [0.2.0] - 2026-12-04

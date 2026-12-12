@@ -1,6 +1,6 @@
 # Migrating 0.1 source to 0.2
 
-Read the [upgrade guide](https://github.com/markup-carve/carve/blob/0.2.0/spec/0.2/UPGRADING.md) and [upgrade map](https://github.com/markup-carve/carve/blob/0.2.0/spec/0.2/data/upgrade-map.json). A source file that parses in both versions can still change HTML.
+Read the [upgrade guide](https://github.com/markup-carve/carve/blob/0.2.1/spec/0.2/UPGRADING.md) and [upgrade map](https://github.com/markup-carve/carve/blob/0.2.1/spec/0.2/data/upgrade-map.json). A source file that parses in both versions can still change HTML.
 
 Work on a copy. With the 0.2 CLI (`npm i -g @markup-carve/carve@^0.2`), run `carve upgrade --check FILE`, then inspect `upgrade --json FILE`. Use `upgrade --write FILE` only after reviewing the report and the original file. Run the tool once per 0.1 file; it is not idempotent on upgraded source. Format the result and compare representative 0.1 and 0.2 HTML. The 0.2 `upgrade` command is reference-engine specific, not part of the shared tooling contract. `upgrade --migrate` also respells a reference that misses its only target by case (U-429), and `--registered-extension wikilinks` or `samp` rewrites `[[Page]]` and `:samp[...]` only where the 0.1 host registered them (U-423 to U-425).
 

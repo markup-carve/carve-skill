@@ -74,5 +74,8 @@
       "source": "|= Name |\n| A |\n",
       "html": "<th scope=\"col\">Name</th>"
     }
-  }
+  },
+  "specCommit": "5a9f3edaeccaf1950f71c8f4184469511dcdba44",
+  "astSpecUrl": "https://github.com/markup-carve/carve/blob/5a9f3edaeccaf1950f71c8f4184469511dcdba44/spec/0.2/ast.md",
+  "cliInstall": "npm i -g git+https://github.com/markup-carve/carve-js.git#d7437596d673431eec58b04f4b683557be3ce138"
 }

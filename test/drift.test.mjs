@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { join, resolve } from 'node:path'
+import { readPinnedSpec } from '../scripts/pinned-spec.mjs'
 
 const root = resolve(import.meta.dirname, '..')
 const inventory = JSON.parse(readFileSync(join(root, 'test/skill-02-sources.json'), 'utf8'))
@@ -15,7 +16,8 @@ test('the pinned 0.2 spec checkout is present', () => {
 
 for (const [source, expected] of Object.entries(inventory)) {
   test(`reviewed 0.2 source: ${source}`, () => {
-    const actual = createHash('sha256').update(read(`spec/${source}`)).digest('hex')
+    const pinnedSource = readPinnedSpec(source)
+    const actual = createHash('sha256').update(pinnedSource).digest('hex')
     assert.equal(actual, expected, `review skill guidance against spec/${source} before updating the inventory`)
   })
 }

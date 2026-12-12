@@ -1,15 +1,15 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "dialect": "Carve 0.2.0",
-  "status": "released 2026-12-04",
-  "spec": "markup-carve/carve tag 0.2.0 spec/0.2",
-  "referenceEngine": "@markup-carve/carve 0.2.0",
-  "cli": "carve (installed package @markup-carve/carve 0.2.0)",
+  "dialect": "Carve 0.2.1",
+  "status": "spec published; engine publication pending",
+  "spec": "markup-carve/carve 0.2.1 tag abea793a175f1143dc2a4306a2ed0b5c90d78572 spec/0.2",
+  "referenceEngine": "@markup-carve/carve 0.2.1 release cut",
+  "cli": "carve (installed package @markup-carve/carve 0.2.1 release cut)",
   "api": "@markup-carve/carve (package root); entries ./node, ./import, ./export, ./extensions",
   "html": true,
   "carveWriter": true,
   "htmlImport": true,
-  "astSchema": "2.0",
+  "astSchema": "3.0",
   "referenceOnly": [
     "upgrade",
     "Markdown/GFM/Djot/BBCode importers (@markup-carve/carve/import)",
@@ -42,7 +42,7 @@
     "lintRules": "spec/0.2/data/lint-rules.json"
   },
   "testedEngine": "@markup-carve/carve",
-  "testedRevision": "0.2.0",
+  "testedRevision": "0.2.1",
   "features": {
     "plus_is_text": {
       "clause": "C2-B-059",
@@ -74,5 +74,9 @@
       "source": "|= Name |\n| A |\n",
       "html": "<th scope=\"col\">Name</th>"
     }
-  }
+  },
+  "specCommit": "abea793a175f1143dc2a4306a2ed0b5c90d78572",
+  "astSpecUrl": "https://github.com/markup-carve/carve/blob/0.2.1/spec/0.2/ast.md",
+  "cliInstall": "npm i -g git+https://github.com/markup-carve/carve-js.git#d7437596d673431eec58b04f4b683557be3ce138",
+  "specTag": "0.2.1"
 }

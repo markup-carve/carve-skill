@@ -67,6 +67,20 @@ test('a plus line has no 0.1 attachment role under C2-B-059', () => {
   assert.match(html, /<blockquote>/)
 })
 
+test('an effective column-0 plus attaches the next list to its host item', () => {
+  const html = carveToHtml('- Step\n+\n- detail\n')
+  assert.match(html, /<li>Step\s*<ul>\s*<li>detail<\/li>/)
+  assert.doesNotMatch(html, /<p>\+<\/p>/)
+})
+
+test('an effective marker-line plus supplies a list item from its next line', () => {
+  for (const marker of ['- +', '1. +', '  - +']) {
+    const html = carveToHtml(`${marker}\ntext\n`)
+    assert.match(html, /<li>text<\/li>/)
+    assert.doesNotMatch(html, /<li>\+<\/li>/)
+  }
+})
+
 test('footnote labels fold spaces and tabs alike', () => {
   const definition = '[^a b]: note\n\n'
   const spaced = carveToHtml(definition + 'See [^a  b].\n')
@@ -93,5 +107,5 @@ test('capability probes identify the installed engine revision', () => {
   const installed = lock.packages['node_modules/@markup-carve/carve']
   assert.equal(capabilities.testedEngine, '@markup-carve/carve')
   assert.equal(capabilities.testedRevision, installed.version)
-  assert.equal(installed.resolved, `https://registry.npmjs.org/@markup-carve/carve/-/carve-${installed.version}.tgz`)
+  assert.equal(installed.resolved, 'git+ssh://git@github.com/markup-carve/carve-js.git#d7437596d673431eec58b04f4b683557be3ce138')
 })

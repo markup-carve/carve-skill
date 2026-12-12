@@ -74,9 +74,11 @@ test('an effective column-0 plus attaches the next list to its host item', () =>
 })
 
 test('an effective marker-line plus supplies a list item from its next line', () => {
-  const html = carveToHtml('- +\ntext\n')
-  assert.match(html, /<li>text<\/li>/)
-  assert.doesNotMatch(html, /<li>\+<\/li>/)
+  for (const marker of ['- +', '1. +', '  - +']) {
+    const html = carveToHtml(`${marker}\ntext\n`)
+    assert.match(html, /<li>text<\/li>/)
+    assert.doesNotMatch(html, /<li>\+<\/li>/)
+  }
 })
 
 test('footnote labels fold spaces and tabs alike', () => {

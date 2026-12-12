@@ -11,7 +11,7 @@ const skill = readFileSync(join(root, 'SKILL.md'), 'utf8')
 test('default-loaded skill stays within its measured context budget', () => {
   const tokens = countTokens(skill)
   assert.ok(tokens <= 800, `SKILL.md is ${tokens} GPT-5 tokens; move conditional detail to references`)
-  assert.equal(tokens, 755, 'update the published measurements when SKILL.md changes')
+  assert.equal(tokens, 757, 'update the published measurements when SKILL.md changes')
 })
 
 test('published progressive-disclosure profiles stay exact', () => {
@@ -32,7 +32,7 @@ test('published progressive-disclosure profiles stay exact', () => {
         Math.max(...trapTokens) +
         tokens('traps-migration.md'),
     },
-    { routine: 2986, foundations: 1350, blocks: 1406, structure: 1660, largestMigration: 4459 },
+    { routine: 2990, foundations: 1352, blocks: 1408, structure: 1662, largestMigration: 4463 },
     'update the published profile table when routed references change',
   )
 })

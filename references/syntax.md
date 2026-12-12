@@ -54,7 +54,7 @@ A heading may also use `#` through `######`. Most block openers need a blank lin
 : Definition
 ```
 
-List items need marker-line content except an effective `- +`, which takes its next eligible line. Indent later blocks to the content column; a `::` term continues only with deeper indentation. Blank lines loosen lists. Ordered markers may be decimal, alphabetic, or Roman; see the [block chapter](https://github.com/markup-carve/carve/blob/0.2.1/spec/0.2/syntax-blocks.md). An effective column-0 `+` attaches the next eligible block to an open list item or quote; otherwise it is text.
+List items need marker-line content except when an effective marker-line `+` takes its qualifying next physical line. Indent later blocks to the content column; a `::` term continues only with deeper indentation. Blank lines loosen lists. Ordered markers may be decimal, alphabetic, or Roman; see the [block chapter](https://github.com/markup-carve/carve/blob/0.2.1/spec/0.2/syntax-blocks.md). An effective column-0 `+` attaches the next eligible block to an open list item or quote; otherwise it is text.
 
 ## Fences and divs
 

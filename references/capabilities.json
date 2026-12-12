@@ -1,15 +1,15 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "dialect": "Carve 0.2.0",
-  "status": "released 2026-12-04",
-  "spec": "markup-carve/carve tag 0.2.0 spec/0.2",
-  "referenceEngine": "@markup-carve/carve 0.2.0",
-  "cli": "carve (installed package @markup-carve/carve 0.2.0)",
+  "dialect": "Carve 0.2.1",
+  "status": "release cut, publication pending",
+  "spec": "markup-carve/carve 0.2.1 cut 5a9f3edaeccaf1950f71c8f4184469511dcdba44 spec/0.2",
+  "referenceEngine": "@markup-carve/carve 0.2.1 release cut",
+  "cli": "carve (installed package @markup-carve/carve 0.2.1 release cut)",
   "api": "@markup-carve/carve (package root); entries ./node, ./import, ./export, ./extensions",
   "html": true,
   "carveWriter": true,
   "htmlImport": true,
-  "astSchema": "2.0",
+  "astSchema": "3.0",
   "referenceOnly": [
     "upgrade",
     "Markdown/GFM/Djot/BBCode importers (@markup-carve/carve/import)",
@@ -42,7 +42,7 @@
     "lintRules": "spec/0.2/data/lint-rules.json"
   },
   "testedEngine": "@markup-carve/carve",
-  "testedRevision": "0.2.0",
+  "testedRevision": "0.2.1",
   "features": {
     "plus_is_text": {
       "clause": "C2-B-059",

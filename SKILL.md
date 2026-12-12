@@ -5,7 +5,7 @@ description: Write, edit, validate, or migrate Carve 0.2 documents and snippets.
 
 # Working with Carve 0.2
 
-Carve 0.2.0 is released. Use the pinned 0.2.0 specification and a published 0.2.0 engine for 0.2 work. Released 0.1 packages teach different syntax. Check [capabilities](references/capabilities.json) before choosing a target.
+Carve 0.2.1 is at its release cut. Use the 0.2.1 spec cut and the pinned 0.2.1 engine when checking new behavior. Released 0.1 packages teach different syntax. Check [capabilities](references/capabilities.json) before choosing a target.
 
 ## Route
 

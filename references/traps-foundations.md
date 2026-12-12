@@ -18,7 +18,7 @@ A list marker needs content; `+` is text, not a bullet or a continuation. Indent
 
 ## Typography and symbols
 
-Smart punctuation and named symbols are specified in [inline syntax](https://github.com/markup-carve/carve/blob/0.2.0/spec/0.2/syntax-inline.md) and [smart punctuation data](https://github.com/markup-carve/carve/blob/0.2.0/spec/0.2/data/smart-punctuation.json). Render a symbol example before promising a particular glyph. Escape a punctuation run when literal bytes matter.
+Smart punctuation and named symbols are specified in [inline syntax](https://github.com/markup-carve/carve/blob/0.2.0/spec/0.2/syntax-inline.md) and [smart punctuation data](https://github.com/markup-carve/carve/blob/0.2.0/spec/0.2/data/smart-punctuation.json). In the 0.2.1 cut, `-->`, `<--`, `<-->`, `==>`, `<==`, and `<==>` render as long arrows; `<=>` stays text. Render a symbol example before promising a particular glyph. Escape a punctuation run when literal bytes matter.
 
 ## Worked 0.2 example
 

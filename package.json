@@ -1,6 +1,6 @@
 {
   "name": "@markup-carve/carve-skill",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "A Claude Code / agent authoring skill for Carve markup — teaches AI tools to write valid, idiomatic .crv the first time.",
   "keywords": [
     "carve",
@@ -42,7 +42,7 @@
     "samples:check": "node scripts/check-samples.mjs"
   },
   "devDependencies": {
-    "@markup-carve/carve": "0.2.0",
+    "@markup-carve/carve": "github:markup-carve/carve-js#d7437596d673431eec58b04f4b683557be3ce138",
     "gpt-tokenizer": "4.0.0"
   }
 }

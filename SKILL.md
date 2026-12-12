@@ -5,7 +5,7 @@ description: Write, edit, validate, or migrate Carve 0.2 documents and snippets.
 
 # Working with Carve 0.2
 
-Use the 0.2.1 release cuts in [capabilities](references/capabilities.json) for new behavior; 0.1 syntax differs.
+Use the 0.2.1 releases in [capabilities](references/capabilities.json) for new behavior; 0.1 syntax differs.
 
 ## Route
 

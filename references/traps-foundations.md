@@ -14,11 +14,18 @@ A heading, quote, definition, or attribute-looking line directly under paragraph
 
 ## Lists and comments
 
-A list marker needs content; `+` is not a bullet. An effective column-0 `+` attaches the next eligible block to an open list item or quote; otherwise it is text. Indent ordinary following blocks to the item's content column. `%%` starts a line comment; `%%%` opens a comment block and `{% ... %}` is an inline comment. A comment can affect line ownership, so inspect nearby boundaries after editing.
+A list marker needs content, except when an effective `+` on its marker line takes the qualifying next physical line. `+` is not a bullet. An effective column-0 `+` attaches the next eligible block to an open list item or quote; otherwise it is text. Indent ordinary following blocks to the item's content column. `%%` starts a line comment; `%%%` opens a comment block and `{% ... %}` is an inline comment. A comment can affect line ownership, so inspect nearby boundaries after editing.
 
 ## Typography and symbols
 
 Smart punctuation and named symbols are specified in [inline syntax](https://github.com/markup-carve/carve/blob/0.2.1/spec/0.2/syntax-inline.md) and [smart punctuation data](https://github.com/markup-carve/carve/blob/0.2.1/spec/0.2/data/smart-punctuation.json). In the 0.2.1 cut, `--->`, `<---`, `<--->`, `===>`, `<===`, and `<===>` render as long arrows; `<=>` stays text. Render a symbol example before promising a particular glyph. Escape a punctuation run when literal bytes matter.
+
+```crv
+a ---> b, c <===> d, e <=> f.
+```
+```html
+<p>a ⟶ b, c ⟺ d, e &lt;=&gt; f.</p>
+```
 
 ## Worked 0.2 example
 

@@ -1,6 +1,6 @@
 # Carve 0.2 syntax
 
-This card summarizes the `main` [block](https://github.com/markup-carve/carve/blob/0.2.1/spec/0.2/syntax-blocks.md) and [inline](https://github.com/markup-carve/carve/blob/0.2.1/spec/0.2/syntax-inline.md) chapters. The chapters decide edge cases. The 0.2 [cheat sheet](https://github.com/markup-carve/carve/blob/0.2.1/docs/cheatsheet.md) is the short upstream card.
+This card summarizes the pinned 0.2.1 [block](https://github.com/markup-carve/carve/blob/0.2.1/spec/0.2/syntax-blocks.md) and [inline](https://github.com/markup-carve/carve/blob/0.2.1/spec/0.2/syntax-inline.md) chapters. The chapters decide edge cases. The 0.2 [cheat sheet](https://github.com/markup-carve/carve/blob/0.2.1/docs/cheatsheet.md) is the short upstream card.
 
 ## Inline
 

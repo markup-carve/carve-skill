@@ -12,7 +12,7 @@
   "astSchema": "3.0",
   "referenceOnly": [
     "upgrade",
-    "Markdown/GFM/Djot/BBCode importers (@markup-carve/carve/import)",
+    "Markdown/GFM/Djot importers (@markup-carve/carve/import)",
     "Markdown/plain/ANSI exports (@markup-carve/carve/export)",
     "standard extensions (@markup-carve/carve/extensions)"
   ],
@@ -20,7 +20,7 @@
     "Markdown writer",
     "plain writer",
     "ANSI writer",
-    "0.1 editor APIs"
+    "0.1 AST and patch wire formats"
   ],
   "hostDependent": [
     "raw HTML",

@@ -1,6 +1,6 @@
 # Validate Carve 0.2
 
-The authority is the `main` [tooling contract](https://github.com/markup-carve/carve/blob/5a9f3ed/spec/0.2/tooling.md), [writer and lint chapter](https://github.com/markup-carve/carve/blob/5a9f3ed/spec/0.2/writer.md), and [lint catalog](https://github.com/markup-carve/carve/blob/5a9f3ed/spec/0.2/data/lint-rules.json). Use a 0.2 engine. Install it with the exact 0.2.1 cut install command in [capabilities](capabilities.json) and invoke `carve`, or `node dist/cli.js` from a built carve-js checkout.
+The authority is the `main` [tooling contract](https://github.com/markup-carve/carve/blob/0.2.1/spec/0.2/tooling.md), [writer and lint chapter](https://github.com/markup-carve/carve/blob/0.2.1/spec/0.2/writer.md), and [lint catalog](https://github.com/markup-carve/carve/blob/0.2.1/spec/0.2/data/lint-rules.json). Use a 0.2 engine. Install it with the exact 0.2.1 cut install command in [capabilities](capabilities.json) and invoke `carve`, or `node dist/cli.js` from a built carve-js checkout.
 
 ```sh
 carve lint page.crv

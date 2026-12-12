@@ -73,6 +73,12 @@ test('an effective column-0 plus attaches the next list to its host item', () =>
   assert.doesNotMatch(html, /<p>\+<\/p>/)
 })
 
+test('an effective marker-line plus supplies a list item from its next line', () => {
+  const html = carveToHtml('- +\ntext\n')
+  assert.match(html, /<li>text<\/li>/)
+  assert.doesNotMatch(html, /<li>\+<\/li>/)
+})
+
 test('footnote labels fold spaces and tabs alike', () => {
   const definition = '[^a b]: note\n\n'
   const spaced = carveToHtml(definition + 'See [^a  b].\n')

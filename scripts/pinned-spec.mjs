@@ -8,7 +8,7 @@ const commit = JSON.parse(readFileSync(join(root, 'references/capabilities.json'
 let available = false
 
 function git(...args) {
-  return execFileSync('git', ['-C', checkout, ...args])
+  return execFileSync('git', ['-C', checkout, ...args], { maxBuffer: 16 * 1024 * 1024 })
 }
 
 export function readPinnedSpec(path) {

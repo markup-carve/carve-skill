@@ -5,12 +5,12 @@ import { fileURLToPath } from 'node:url'
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim()
-const pin = JSON.parse(readFileSync(join(root, 'references/capabilities.json'), 'utf8')).specCommit
-if (!/^[0-9a-f]{40}$/.test(pin)) throw new Error('missing spec cut commit')
+const { specCommit: pin, specTag: tag } = JSON.parse(readFileSync(join(root, 'references/capabilities.json'), 'utf8'))
+if (!/^[0-9a-f]{40}$/.test(pin)) throw new Error('missing spec commit')
 try { git('-C', 'spec', 'cat-file', '-e', `${pin}^{commit}`) }
 catch { git('-C', 'spec', 'fetch', '--depth=1', 'origin', pin) }
 const ref = pin
-const base = `https://github.com/markup-carve/carve/blob/${pin.slice(0, 7)}/`
+const base = `https://github.com/markup-carve/carve/blob/${tag}/`
 const pages = readdirSync(join(root, 'references'))
   .filter((name) => name.endsWith('.md'))
   .map((name) => join(root, 'references', name))

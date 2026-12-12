@@ -30,6 +30,8 @@ jobs:
 
       - run: npm ci
 
+      - run: git -C spec fetch --depth=1 origin tag 0.2.1
+
       - run: npm test
       - run: npm run spec:check
 

@@ -6,6 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-12
+
+### Fixes
+
+- Checked the authoring examples against the Carve 0.2.1 release cut.
+
+### Improvements
+
+- Update the skill validation engine to Carve 0.2.1.
+
+
 ## [0.2.0] - 2026-12-04
 
 The skill teaches Carve 0.2, checked against carve-js 0.2.

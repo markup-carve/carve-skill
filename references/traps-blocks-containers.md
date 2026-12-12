@@ -2,11 +2,11 @@
 
 ## Ownership and columns
 
-0.2 uses the block chapter's content columns and line shapes. A child block belongs to its open list item, quote, description, footnote, or div only when the relevant prefix and column rules accept it. `+` does not pull a flush-left block into a container. Use a blank line and indent to the owner's content column, then render to verify. See [line shapes](https://github.com/markup-carve/carve/blob/0.2.0/spec/0.2/data/line-shapes.json) and [container ownership](https://github.com/markup-carve/carve/blob/0.2.0/spec/0.2/syntax-blocks.md#container-ownership-and-stripping).
+0.2 uses the block chapter's content columns and line shapes. A child block belongs to its open list item, quote, description, footnote, or div only when the relevant prefix and column rules accept it. A column-0 `+` after an open list item or quote can attach the next eligible flush-left block: `- Step` / `+` / `- detail` makes a nested list. A refused `+` is text. For ordinary continuation, indent to the owner's content column, then render to verify. See [line shapes](https://github.com/markup-carve/carve/blob/0.2.1/spec/0.2/data/line-shapes.json), [container ownership](https://github.com/markup-carve/carve/blob/0.2.1/spec/0.2/syntax-blocks.md#container-ownership-and-stripping), and [plus attachment](https://github.com/markup-carve/carve/blob/0.2.1/spec/0.2/syntax-blocks.md#attaching-a-block-with-plus).
 
 ## Fences
 
-Backticks open code fences; tilde runs are ordinary text. Colon fences open divs, including named admonitions. A code fence language touches the marker, as in ` ```js `. A matching closer must meet the length and indentation rules. Raw `=html` content requires a host option; the default HTML renderer escapes it. See [fences](https://github.com/markup-carve/carve/blob/0.2.0/spec/0.2/syntax-blocks.md#fences-divs-and-comment-blocks).
+Backticks open code fences; tilde runs are ordinary text. Colon fences open divs, including named admonitions. A code fence language touches the marker, as in ` ```js `. A matching closer must meet the length and indentation rules. Raw `=html` content requires a host option; the default HTML renderer escapes it. See [fences](https://github.com/markup-carve/carve/blob/0.2.1/spec/0.2/syntax-blocks.md#fences-divs-and-comment-blocks).
 
 ## Breaks, headings, and attributes
 
@@ -14,11 +14,11 @@ Backticks open code fences; tilde runs are ordinary text. Colon fences open divs
 
 ## Tables
 
-Use `|=` for header cells and a brace prefix for alignment, such as `|={>}`. A GFM separator line is a body row, not a header declaration. Preserve the table's column count and span marks. To make a CSV or TSV fence a table, give it the table attribute. See [table rules](https://github.com/markup-carve/carve/blob/0.2.0/spec/0.2/syntax-blocks.md#tables).
+Use `|=` for header cells and a brace prefix for alignment, such as `|={>}`. A GFM separator line is a body row, not a header declaration. Preserve the table's column count and span marks. To make a CSV or TSV fence a table, give it the table attribute. See [table rules](https://github.com/markup-carve/carve/blob/0.2.1/spec/0.2/syntax-blocks.md#tables).
 
 ## Line-preserving content
 
-`::: |` retains source lines as a line block; `::: \` is a hard-break block. They differ in how their bodies parse. Use the [sigil div clauses](https://github.com/markup-carve/carve/blob/0.2.0/spec/0.2/syntax-blocks.md#sigil-divs) when a line break affects meaning.
+`::: |` retains source lines as a line block; `::: \` is a hard-break block. They differ in how their bodies parse. Use the [sigil div clauses](https://github.com/markup-carve/carve/blob/0.2.1/spec/0.2/syntax-blocks.md#sigil-divs) when a line break affects meaning.
 
 ## Worked 0.2 example
 

@@ -5,20 +5,12 @@ import { fileURLToPath } from 'node:url'
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim()
-const pin = git('ls-files', '--stage', '--', 'spec').split(/\s+/)[1]
-if (!/^[0-9a-f]{40}$/.test(pin)) throw new Error('missing spec gitlink')
-// A shallow submodule checkout has the release tag only while it is the branch head.
-function tagOf(commit) {
-  try { return git('-C', 'spec', 'describe', '--tags', '--exact-match', commit) } catch { /* not fetched */ }
-  try {
-    const line = git('-C', 'spec', 'ls-remote', '--tags', 'origin').split('\n').find((entry) => entry.startsWith(commit))
-    const tag = line?.split('refs/tags/')[1].replace('^{}', '')
-    if (tag) git('-C', 'spec', 'fetch', '--depth=1', 'origin', `refs/tags/${tag}:refs/tags/${tag}`)
-    return tag
-  } catch { return undefined }
-}
-const ref = tagOf(pin) ?? pin
-const base = `https://github.com/markup-carve/carve/blob/${ref}/`
+const { specCommit: pin, specTag: tag } = JSON.parse(readFileSync(join(root, 'references/capabilities.json'), 'utf8'))
+if (!/^[0-9a-f]{40}$/.test(pin)) throw new Error('missing spec commit')
+try { git('-C', 'spec', 'cat-file', '-e', `${pin}^{commit}`) }
+catch { git('-C', 'spec', 'fetch', '--depth=1', 'origin', pin) }
+const ref = pin
+const base = `https://github.com/markup-carve/carve/blob/${tag}/`
 const pages = readdirSync(join(root, 'references'))
   .filter((name) => name.endsWith('.md'))
   .map((name) => join(root, 'references', name))

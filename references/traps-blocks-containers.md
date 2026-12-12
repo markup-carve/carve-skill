@@ -2,7 +2,7 @@
 
 ## Ownership and columns
 
-0.2 uses the block chapter's content columns and line shapes. A child block belongs to its open list item, quote, description, footnote, or div only when the relevant prefix and column rules accept it. `+` does not pull a flush-left block into a container. Use a blank line and indent to the owner's content column, then render to verify. See [line shapes](https://github.com/markup-carve/carve/blob/5a9f3ed/spec/0.2/data/line-shapes.json) and [container ownership](https://github.com/markup-carve/carve/blob/5a9f3ed/spec/0.2/syntax-blocks.md#container-ownership-and-stripping).
+0.2 uses the block chapter's content columns and line shapes. A child block belongs to its open list item, quote, description, footnote, or div only when the relevant prefix and column rules accept it. A column-0 `+` after an open list item or quote can attach the next eligible flush-left block: `- Step` / `+` / `- detail` makes a nested list. A refused `+` is text. For ordinary continuation, indent to the owner's content column, then render to verify. See [line shapes](https://github.com/markup-carve/carve/blob/5a9f3ed/spec/0.2/data/line-shapes.json), [container ownership](https://github.com/markup-carve/carve/blob/5a9f3ed/spec/0.2/syntax-blocks.md#container-ownership-and-stripping), and [plus attachment](https://github.com/markup-carve/carve/blob/5a9f3ed/spec/0.2/syntax-blocks.md#attaching-a-block-with-plus).
 
 ## Fences
 

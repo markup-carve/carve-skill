@@ -67,6 +67,12 @@ test('a plus line has no 0.1 attachment role under C2-B-059', () => {
   assert.match(html, /<blockquote>/)
 })
 
+test('an effective column-0 plus attaches the next list to its host item', () => {
+  const html = carveToHtml('- Step\n+\n- detail\n')
+  assert.match(html, /<li>Step\s*<ul>\s*<li>detail<\/li>/)
+  assert.doesNotMatch(html, /<p>\+<\/p>/)
+})
+
 test('footnote labels fold spaces and tabs alike', () => {
   const definition = '[^a b]: note\n\n'
   const spaced = carveToHtml(definition + 'See [^a  b].\n')

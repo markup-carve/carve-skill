@@ -5,7 +5,7 @@ description: Write, edit, validate, or migrate Carve 0.2 documents and snippets.
 
 # Working with Carve 0.2
 
-Carve 0.2.1 is at its release cut. Use the 0.2.1 spec cut and the pinned 0.2.1 engine when checking new behavior. Released 0.1 packages teach different syntax. Check [capabilities](references/capabilities.json) before choosing a target.
+Use the 0.2.1 release cuts in [capabilities](references/capabilities.json) for new behavior; 0.1 syntax differs.
 
 ## Route
 
@@ -15,7 +15,7 @@ Read [syntax](references/syntax.md) for source forms. Use the focused [foundatio
 
 - `/emphasis/` and `*strong*` are distinct. Underline, strike, and highlight use `{_x_}`, `{~x~}`, and `{=x=}`. Bare `_`, `~`, and `=` are text.
 - Headings begin with `=` or `#` followed by one space. Put a blank line before a heading, quote, definition, or attribute line following paragraph text.
-- A list marker needs content. `+` is ordinary text in 0.2; indent later blocks to the item's content column. List tightness follows blank lines between items.
+- A list marker needs content. An effective column-0 `+` attaches the next eligible block to an open list item or quote; a refused `+` is text. Indent ordinary later blocks to the item's content column. List tightness follows blank lines between items.
 - A thematic break is `***`. Use backtick code fences and native `|=` table headers; GFM separator rows are data.
 - Attribute lines precede the block they decorate without a blank line. Cell alignment uses a brace prefix such as `|={>}`.
 - `::name[label]{attrs}` alone on a line is a block extension, such as an embed. `{$name}: value` at column 0 defines a snippet; `{{ $name }}` uses it.

@@ -13,7 +13,7 @@ git clone https://github.com/markup-carve/carve-skill.git ~/.codex/skills/carve-
 Keep `SKILL.md`, `references/`, and `agents/` together. The skill has no runtime hook and is not published as an npm package. To validate documents with the 0.2 CLI, install the engine:
 
 ```sh
-npm i -g @markup-carve/carve@^0.2
+npm i -g git+https://github.com/markup-carve/carve-js.git#d7437596d673431eec58b04f4b683557be3ce138
 ```
 
 ## Usage

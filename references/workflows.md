@@ -18,7 +18,7 @@ The 0.2 shared CLI imports HTML. Inspect the diagnostics and render-loss record 
 
 ## Includes
 
-Choose a permitted root and resolver. Verify selectors, heading shifts, dependencies, and failed resolutions under [include rules](https://github.com/markup-carve/carve/blob/0.2.1/spec/0.2/includes.md). `fmt` leaves include directives unexpanded; `carve flatten` writes the expanded document as canonical source and fails with `include-unresolved` or `flatten-changed` instead of writing a changed result. A host without a resolver cannot promise expanded content.
+Choose a permitted root and resolver. Verify selectors, heading shifts, dependencies, and failed resolutions under [include rules](https://github.com/markup-carve/carve/blob/5a9f3ed/spec/0.2/includes.md). `fmt` leaves include directives unexpanded; `carve flatten` writes the expanded document as canonical source and fails with `include-unresolved` or `flatten-changed` instead of writing a changed result. A host without a resolver cannot promise expanded content.
 
 ## Issue, PR, or chat body
 

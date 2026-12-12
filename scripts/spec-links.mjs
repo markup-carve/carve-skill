@@ -10,7 +10,7 @@ if (!/^[0-9a-f]{40}$/.test(pin)) throw new Error('missing spec cut commit')
 try { git('-C', 'spec', 'cat-file', '-e', `${pin}^{commit}`) }
 catch { git('-C', 'spec', 'fetch', '--depth=1', 'origin', pin) }
 const ref = pin
-const base = `https://github.com/markup-carve/carve/blob/0.2.1/`
+const base = `https://github.com/markup-carve/carve/blob/${pin.slice(0, 7)}/`
 const pages = readdirSync(join(root, 'references'))
   .filter((name) => name.endsWith('.md'))
   .map((name) => join(root, 'references', name))

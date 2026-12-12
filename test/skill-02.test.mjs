@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
+import { execFileSync } from 'node:child_process'
 import { readFileSync, existsSync, readdirSync } from 'node:fs'
 import { join, dirname, resolve } from 'node:path'
 import test from 'node:test'
@@ -7,13 +8,13 @@ import test from 'node:test'
 const root = resolve(import.meta.dirname, '..')
 const inventory = JSON.parse(readFileSync(join(root, 'test', 'skill-02-sources.json'), 'utf8'))
 const hash = text => createHash('sha256').update(text).digest('hex')
+const specCommit = JSON.parse(readFileSync(join(root, 'references/capabilities.json'), 'utf8')).specCommit
 
 test('the reviewed 0.2 spec and docs are still pinned', () => {
   assert.ok(Object.keys(inventory).length >= 15)
   for (const [path, digest] of Object.entries(inventory)) {
-    const file = join(root, 'spec', path)
-    assert.ok(existsSync(file), `${path} is missing`)
-    assert.equal(hash(readFileSync(file)), digest, `${path} changed; review the references and update the inventory`)
+    const source = execFileSync('git', ['-C', join(root, 'spec'), 'show', `${specCommit}:${path}`])
+    assert.equal(hash(source), digest, `${path} changed; review the references and update the inventory`)
   }
 })
 

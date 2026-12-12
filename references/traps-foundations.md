@@ -14,7 +14,7 @@ A heading, quote, definition, or attribute-looking line directly under paragraph
 
 ## Lists and comments
 
-A list marker needs content; `+` is text, not a bullet or a continuation. Indent a following block to the item's content column. `%%` starts a line comment; `%%%` opens a comment block and `{% ... %}` is an inline comment. A comment can affect line ownership, so inspect nearby boundaries after editing.
+A list marker needs content; `+` is not a bullet. An effective column-0 `+` attaches the next eligible block to an open list item or quote; otherwise it is text. Indent ordinary following blocks to the item's content column. `%%` starts a line comment; `%%%` opens a comment block and `{% ... %}` is an inline comment. A comment can affect line ownership, so inspect nearby boundaries after editing.
 
 ## Typography and symbols
 

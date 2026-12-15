@@ -107,5 +107,5 @@ test('capability probes identify the installed engine revision', () => {
   const installed = lock.packages['node_modules/@markup-carve/carve']
   assert.equal(capabilities.testedEngine, '@markup-carve/carve')
   assert.equal(capabilities.testedRevision, installed.version)
-  assert.equal(installed.resolved, 'https://registry.npmjs.org/@markup-carve/carve/-/carve-0.2.1.tgz')
+  assert.equal(installed.resolved, 'https://registry.npmjs.org/@markup-carve/carve/-/carve-0.2.2.tgz')
 })

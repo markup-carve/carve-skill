@@ -6,6 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-15
+
+### Fixes
+
+- The validation guide explains when includes report a missing resolver and when a lookup fails (#266).
+- The migration and import guides show how to check heading upgrades and catch discarded code fence options (#268, #270).
+
+### Improvements
+
+- The skill is built on Carve 0.2.2. It covers layout-preserving merges, tree builders, HTML alignment and code fence repairs (#268, #270).
+
 ## [0.2.1] - 2026-12-12
 
 ### Fixes

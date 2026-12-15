@@ -14,17 +14,27 @@ Use [migration](traps-migration.md). Work on a copy, run the reference engine's 
 
 ## HTML import
 
-The 0.2 shared CLI imports HTML and BBCode. Inspect the diagnostics and render-loss record before accepting the generated Carve source. HTML input has no guarantee of retaining every source distinction. Markdown and GFM code-fence info after the language is dropped on import. The current spec catalog requires an `import-attribute-dropped` render-loss diagnostic, but the pinned 0.2.1 engine does not yet emit it; inspect fence info manually before accepting that release's imported source. For editor HTML, use `--adapter word` or `--adapter google-docs` to read note patterns as footnotes; `generic` is the default. `--adapter`, `--list-table`, and `--raw-html` are HTML options, not BBCode options. For Markdown, GFM, or Djot source, carve-js offers `carve import --from markdown` (or `gfm`, `djot`) and `importDocument` from `@markup-carve/carve/import`; those three formats are outside the shared 0.2 contract. The 0.1 Markdown importer read GFM, so use `gfm` when migrating a 0.1 Markdown import; `markdown` now reads strict CommonMark and leaves tables and task markers as text. Djot is read as djot.js 0.3.2 reads it, with two exceptions. A block attribute applies only to the next block in its own container: one left at the end of a div, quote, list item, definition or footnote is dropped with `import-attribute-dropped` instead of landing on the block after the close (carve#7402). When it was meant for the block after the close, move the line below the close first. A link definition may also have spaces or tabs after its destination, where djot.js reads the line as text; escape the bracket, `\[r]: /u`, to keep it text (carve#7495).
+The 0.2 shared CLI imports HTML and BBCode. Inspect the diagnostics and render-loss record before accepting the generated Carve source. HTML input has no guarantee of retaining every source distinction. For pasted content, `--adapter word` recovers lists and `--adapter google-docs` recovers bold and italic spans. Both recognize linked notes as footnotes. The default is `generic`.
+
+HTML table cells import supported `text-align` and `vertical-align` declarations as alignment and keep other declarations in `style`. For paragraphs, divs and headings, the library option `alignmentClasses` maps left, center or right alignment to a class. It leaves table cells alone (C2-M-040, C2-M-121).
+
+The HTML options `--adapter`, `--list-table`, and `--raw-html` do not apply to BBCode.
+
+## Other import formats
+
+Markdown and GFM import turn recognized fence options such as `showLineNumbers` into attributes. Check `import-attribute-dropped` for discarded fence info. For Markdown, GFM, or Djot source, carve-js offers `carve import --from markdown` (or `gfm`, `djot`) and `importDocument` from `@markup-carve/carve/import`; those three formats are outside the shared 0.2 contract. The 0.1 Markdown importer read GFM, so use `gfm` when migrating a 0.1 Markdown import; `markdown` now reads strict CommonMark and leaves tables and task markers as text. Djot is read as djot.js 0.3.2 reads it, with two exceptions. A block attribute applies only to the next block in its own container: one left at the end of a div, quote, list item, definition or footnote is dropped with `import-attribute-dropped` instead of landing on the block after the close (carve#7402). When it was meant for the block after the close, move the line below the close first. A link definition may also have spaces or tabs after its destination, where djot.js reads the line as text; escape the bracket, `\[r]: /u`, to keep it text (carve#7495).
 
 ## Includes
 
-Choose a permitted root and resolver. Verify selectors, heading shifts, dependencies, and failed resolutions under [include rules](https://github.com/markup-carve/carve/blob/0.2.1/spec/0.2/includes.md). `fmt` leaves include directives unexpanded; `carve flatten` writes the expanded document as canonical source and fails with `include-unresolved` or `flatten-changed` instead of writing a changed result. A host without a resolver cannot promise expanded content.
+Choose a permitted root and resolver. Verify selectors, heading shifts, dependencies, and failed resolutions under [include rules](https://github.com/markup-carve/carve/blob/0.2.2/spec/0.2/includes.md). `fmt` leaves include directives unexpanded; `carve flatten` writes the expanded document as canonical source and fails with `include-unresolved` or `flatten-changed` instead of writing a changed result. A host without a resolver cannot promise expanded content.
 
 ## Issue, PR, or chat body
 
 The enclosing GitHub or chat body is Markdown even when its sample is Carve. Use a `crv` fence longer than any backtick fence inside the sample. Lint and format the Carve bytes inside it. When showing HTML, render the exact source with the named options.
 
 ## Publishing
+
+If a bridge supplies a media directory beside an AST file, keep it with the tree. Check each file’s size and digest against the manifest and reject paths outside the bundle. This convention is optional under AST 3.0.
 
 Publish the HTML result with an explicit URL policy, raw HTML setting, and extension set. Check headings, alt text, links, captions, tables, and responsive reading order. The 0.2 shared writer produces Carve. carve-js also exports a tree as Markdown, plain text, or ANSI through `toMarkdown`, `toPlainText`, and `toAnsi` from `@markup-carve/carve/export`; each returns `output` and render-loss `diagnostics`, so read the losses before publishing. Every engine offers these exports, also as `carve render --to markdown`, `plain`, or `ansi`. Their output and loss codes are mostly outside the shared contract; `headingShift` and table preservation assessment have shared rules.
 

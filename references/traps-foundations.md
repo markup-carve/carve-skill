@@ -20,7 +20,7 @@ A list marker needs content, except when an effective `+` on its marker line tak
 
 ## Typography and symbols
 
-Smart punctuation and named symbols are specified in [inline syntax](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-inline.md) and [smart punctuation data](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/data/smart-punctuation.json). In the 0.2.2 cut, `--->`, `<---`, `<--->`, `===>`, `<===`, and `<===>` render as long arrows; `<=>` stays text. Render a symbol example before promising a particular glyph. Escape a punctuation run when literal bytes matter.
+Smart punctuation and named symbols are specified in [inline syntax](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-inline.md) and [smart punctuation data](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/data/smart-punctuation.json). In the 0.2.3 cut, `--->`, `<---`, `<--->`, `===>`, `<===`, and `<===>` render as long arrows; `<=>` stays text. Render a symbol example before promising a particular glyph. Escape a punctuation run when literal bytes matter.
 
 ```crv
 a ---> b, c <===> d, e <=> f.

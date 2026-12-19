@@ -26,7 +26,7 @@ Markdown and GFM import convert fence options to attributes only when they recog
 
 ## Includes
 
-Choose a permitted root and resolver. Verify selectors, heading shifts, dependencies, and failed resolutions under [include rules](https://github.com/markup-carve/carve/blob/0.2.2/spec/0.2/includes.md). `fmt` leaves include directives unexpanded; `carve flatten` writes the expanded document as canonical source and fails with `include-unresolved` or `flatten-changed` instead of writing a changed result. A host without a resolver cannot promise expanded content.
+Choose a permitted root and resolver. Verify selectors, heading shifts, dependencies, and failed resolutions under [include rules](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/includes.md). `fmt` leaves include directives unexpanded; `carve flatten` writes the expanded document as canonical source and fails with `include-unresolved` or `flatten-changed` instead of writing a changed result. A host without a resolver cannot promise expanded content.
 
 ## Issue, PR, or chat body
 
@@ -36,7 +36,7 @@ The enclosing GitHub or chat body is Markdown even when its sample is Carve. Use
 
 If a bridge supplies a media directory beside an AST file, keep it with the tree. Check each file’s size and digest against the manifest and reject paths outside the bundle. This convention is optional under AST 3.0.
 
-Publish the HTML result with an explicit URL policy, raw HTML setting, and extension set. Check headings, alt text, links, captions, tables, and responsive reading order. The 0.2 shared writer produces Carve. carve-js also exports a tree as Markdown, plain text, or ANSI through `toMarkdown`, `toPlainText`, and `toAnsi` from `@markup-carve/carve/export`; each returns `output` and render-loss `diagnostics`, so read the losses before publishing. Every engine offers these exports, also as `carve render --to markdown`, `plain`, or `ansi`. Their output and loss codes are mostly outside the shared contract; `headingShift` and table preservation assessment have shared rules.
+Publish the HTML result with an explicit URL policy, raw HTML setting, and extension set. With `render --roundtrip`, frontmatter and later metadata blocks are kept in `<template data-carve-frontmatter>` elements that the HTML importer reads back (C2-H-226, C2-H-227). Check headings, alt text, links, captions, tables, and responsive reading order. The 0.2 shared writer produces Carve. carve-js also exports a tree as Markdown, plain text, or ANSI through `toMarkdown`, `toPlainText`, and `toAnsi` from `@markup-carve/carve/export`; each returns `output` and render-loss `diagnostics`, so read the losses before publishing. Every engine offers these exports, also as `carve render --to markdown`, `plain`, or `ansi`. Their output and loss codes are mostly outside the shared contract; `headingShift` and table preservation assessment have shared rules.
 
 ## MCP routing
 

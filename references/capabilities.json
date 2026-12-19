@@ -1,10 +1,10 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "dialect": "Carve 0.2.2",
+  "dialect": "Carve 0.2.3",
   "status": "spec and engines published",
-  "spec": "markup-carve/carve 0.2.2 ec06cef0cd945c41b24b1ac0de19d269ab1f5a21 spec/0.2",
-  "referenceEngine": "@markup-carve/carve 0.2.2",
-  "cli": "carve (installed package @markup-carve/carve 0.2.2)",
+  "spec": "markup-carve/carve 0.2.3 47c6556f3e2c144f8408d028eb8c8224d757ac04 spec/0.2",
+  "referenceEngine": "@markup-carve/carve 0.2.3",
+  "cli": "carve (installed package @markup-carve/carve 0.2.3)",
   "api": "@markup-carve/carve (package root); entries ./node, ./import, ./export, ./extensions",
   "html": true,
   "carveWriter": true,
@@ -42,7 +42,7 @@
     "lintRules": "spec/0.2/data/lint-rules.json"
   },
   "testedEngine": "@markup-carve/carve",
-  "testedRevision": "0.2.2",
+  "testedRevision": "0.2.3",
   "features": {
     "plus_is_text": {
       "clause": "C2-B-059",
@@ -75,8 +75,8 @@
       "html": "<th scope=\"col\">Name</th>"
     }
   },
-  "specCommit": "ec06cef0cd945c41b24b1ac0de19d269ab1f5a21",
-  "astSpecUrl": "https://github.com/markup-carve/carve/blob/0.2.2/spec/0.2/ast.md",
-  "cliInstall": "npm i -g @markup-carve/carve@0.2.2",
-  "specTag": "0.2.2"
+  "specCommit": "47c6556f3e2c144f8408d028eb8c8224d757ac04",
+  "astSpecUrl": "https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/ast.md",
+  "cliInstall": "npm i -g @markup-carve/carve@0.2.3",
+  "specTag": "0.2.3"
 }

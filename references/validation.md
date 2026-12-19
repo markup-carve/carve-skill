@@ -1,6 +1,6 @@
 # Validate Carve 0.2
 
-The authority is the pinned 0.2.2 [tooling contract](https://github.com/markup-carve/carve/blob/0.2.2/spec/0.2/tooling.md), [writer and lint chapter](https://github.com/markup-carve/carve/blob/0.2.2/spec/0.2/writer.md), and [lint catalog](https://github.com/markup-carve/carve/blob/0.2.2/spec/0.2/data/lint-rules.json). Use a 0.2.2 engine. Install it with the exact cut command in [capabilities](capabilities.json) and invoke `carve`, or `node dist/cli.js` from that built carve-js checkout.
+The authority is the pinned 0.2.2 [tooling contract](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/tooling.md), [writer and lint chapter](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/writer.md), and [lint catalog](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/data/lint-rules.json). Use a 0.2.2 engine. Install it with the exact cut command in [capabilities](capabilities.json) and invoke `carve`, or `node dist/cli.js` from that built carve-js checkout.
 
 ```sh
 carve lint page.crv
@@ -15,7 +15,24 @@ For a new example, require zero lint findings and a clean `fmt --check`. Render 
 
 Use `--include-root` for resolvable includes; `--no-includes` turns expansion off and `--report-includes PATH` writes the include record. Raw HTML is escaped by default. If output depends on options or registered extensions, state them with the example. For an import, inspect the record and losses before using the source. The shared CLI imports HTML and BBCode; Markdown, GFM, and Djot are carve-js additions. The CLI exposes `migrate-ast`, `flatten` (writes the include-expanded source), and `fix` (the same as `lint --fix`, which rewrites only findings of rules that are on and whose catalog row has a `fix`; add `--write` to replace the file). `lint` also takes `--heading-ids` (lint with the value you render with), `--ignore FILE`, `--strict` (a hint fails too), and `--upgrade` (turns on the migration notices, see [migration](traps-migration.md)); `render` takes `--heading-shift N` (0 to 5) for a page that writes its own title; `render`, `fmt`, `import`, and `flatten` take `--output` (`-o`). `render --to markdown`, `--to plain`, and `--to ansi` exist in every engine, but most of their output is engine behavior outside the shared specification; `headingShift` and table preservation assessment have shared rules.
 
+Since 0.2.3 the eight style rules are off by default: `block-opener-overindented`, `fence-closer-indented`, `figure-group-single-panel`, `heading-marker-mixed`, `list-item-block-overindented`, `plus-attach`, `slash-emphasis-across-lines`, and `table-column-arity`. A clean default lint says nothing about layout style. Turn rules on with a JSON map by rule id; any subset works, and `"off"` silences a default rule:
+
+```sh
+carve lint --rules '{"heading-marker-mixed":"on","plus-attach":"on"}' page.crv
+```
+
+The [validation guide](https://github.com/markup-carve/carve/blob/0.2.3/docs/validation.md) has the full style profile. `fix` and `lint --fix` apply only rules that are on, so `plus-attach` fixes need the same `--rules` map.
+
 For a fence such as `` ```js {1,3} showLineNumbers=42 ``, `lint --fix` moves the options to `{.line-numbers data-highlight=1,3 data-line-start=42}` above the fence. Existing keys win. An unknown word leaves the suffix unchanged for review (C2-T-049).
+
+carve-js 0.2.3 also ships Git drivers that compare and merge the document tree instead of bytes. Check `carve git --help`, then add `*.crv diff=carve merge=carve` to `.gitattributes` (or `.git/info/attributes`) and configure each clone once:
+
+```sh
+git config --local diff.carve.command 'carve git diff'
+git config --local merge.carve.driver 'carve git merge --markers %O %A %B %P'
+```
+
+`git diff` then prints ordered tree changes and stays silent for rewrapped prose or reindentation that leaves the tree unchanged; `git diff --no-ext-diff` shows the text patch. A merge conflict exits 1 with the tree path, and `--markers` writes both versions between Git markers; resolve, then `git add` and `git merge --continue`. Driver errors exit 2 and leave our file intact. Only core syntax participates. See the [command-line guide](https://github.com/markup-carve/carve/blob/0.2.3/docs/command-line.md#semantic-git-diffs-and-merges-with-carve-js).
 
 Use `merge --keep-layout` to preserve the layout of OURS outside the changed blocks. If the patch planner cannot apply a local edit, the command rewrites the whole file in canonical form and reports the fallback on stderr. Omit `--json` when using this option (C2-T-065).
 

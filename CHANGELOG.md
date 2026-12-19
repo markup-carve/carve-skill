@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-19
+
+### Improvements
+
+- The skill is built on Carve 0.2.3. It teaches attributes at the end of code and div fence openers, the style lint rules that are now off by default and how to turn them on with `--rules`, the carve-js Git diff and merge drivers, and frontmatter kept in round-trip HTML (#272).
+
 ## [0.2.2] - 2026-12-15
 
 ### Fixes

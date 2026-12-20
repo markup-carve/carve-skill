@@ -1,6 +1,6 @@
 {
   "spec/0.2/README.md": "bf27e193c9d56603bd6166013df602170a075f1e644cb5dccf7c610c756233ee",
-  "spec/0.2/STATUS.md": "f3430641e26d2091cc4ea042d974106ba082d9bbcd4b39e0e4343bc193a6e8da",
+  "spec/0.2/STATUS.md": "bb3ccc4be735c11e735e456a93f3f465ab2a0eeae966755bfe82642ebed9cbcd",
   "spec/0.2/UPGRADING.md": "b081a64e9707ed9fee11497e58e149816eff28550adc904f7fbefabeec94182f",
   "spec/0.2/syntax-blocks.md": "956299c834274ab97832299eb5893e2466605e42c10efe027c165c66fff35ae1",
   "spec/0.2/syntax-inline.md": "5bc5f18bac80c1a3809d6a2b15e9234e8a8c417d1f19ea364340ce579bb7c729",
@@ -47,10 +47,10 @@
   "spec/0.2/data/unicode-categories.json": "1aac52baee758e756834eecdab0964d39c7d50477e21716e9acddcc500f4806d",
   "spec/0.2/data/upgrade-map.json": "adf04a17c9ed8c3dc3d270abd0e61d67ce798bebbf0368681ad82a31e804ad98",
   "spec/0.2/data/url-policy.json": "11b491a8438e1e65134ecf8b43d4d8b5a931a6a0cdfe661eb78cf398ee3b725b",
-  "docs/cheatsheet.md": "e720534d10c19d6f6140310d707dba457e721df73a952b67f4c9384258693947",
+  "docs/cheatsheet.md": "9261c0e58c0812329ddb61be38650e554e39875b5515c0ead21bfad92cbd3c26",
   "docs/blocks-and-attributes.md": "98d8fc5aafdbd2a01db55b158f03c2d424b33596dc94ddb9c12eb5ef0628abf5",
   "docs/get-started.md": "c90292db7420478c865024eb297138a29eeaf7104c4a98442f63d94de3793a49",
   "docs/include-files.md": "f95873e705fadee40546d16c53b289dd91d38671ab03303f666a35cd7e6cd49d",
-  "docs/validation.md": "6e2cee1a4937f1158d8d7a5e3f2eca07dccf0f6602c2039849ee386d10cf810c",
+  "docs/validation.md": "6241ef2df1ef7ba760f0cbe1917a40b81d41b940e829dcfe13ca4ac07a6df056",
   "docs/upgrade-0-2.md": "6faa0b116b5cb1c3e1900b5d6f1749e43abd55c1a1b4a17fa47bd3bb9ad39913"
 }

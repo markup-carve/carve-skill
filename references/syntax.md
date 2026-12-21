@@ -19,7 +19,7 @@ This card summarizes the pinned 0.2.3 [block](https://github.com/markup-carve/ca
 | Attribute span | `[text]{.class}` |
 | Raw HTML | `` `<b>x</b>`{=html} ``; host must enable it |
 
-Bare `_`, `~`, and `=` are literal. Braces also supply unambiguous emphasis and strong inside words. Escape ASCII punctuation with a backslash when it should be text. A code span preserves its contents. See the [inline chapter](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-inline.md) for pairing, references, symbols, citations, and typography.
+Bare `_`, `~`, and `=` are literal. Brace emphasis and strong inside words. Backslash escapes ASCII punctuation. Code spans preserve line breaks. They trim line-end spaces and tabs and one padding space between either delimiter and a literal backtick. See the [inline chapter](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-inline.md) for pairing, references, symbols, citations, and typography.
 
 ## Blocks
 
@@ -52,7 +52,7 @@ A heading may also use `#` through `######`. Most block openers need a blank lin
 : Definition
 ```
 
-List items need marker-line content except when an effective marker-line `+` takes its qualifying next physical line. Indent later blocks to the content column; a `::` term continues only with deeper indentation. Blank lines loosen lists. Ordered markers may be decimal, alphabetic, or Roman; see the [block chapter](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-blocks.md). An effective column-0 `+` attaches the next eligible block to an open list item or quote; otherwise it is text.
+List markers need content unless `+` supplies it from the next line. Indent later blocks to the content column; a `::` term continues only with deeper indentation. Only blanks between items loosen lists. A standalone `+` inside one item leaves it tight. Ordered markers may be decimal, alphabetic, or Roman; see the [block chapter](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-blocks.md). An effective column-0 `+` attaches the next eligible block to an open list item or quote; otherwise it is text.
 
 ## Fences and divs
 
@@ -89,7 +89,7 @@ An introduction.
 Read [guide][].
 ```
 
-Attribute lines attach forward without an intervening blank line. Reference definitions require their own block boundary. A link definition may put its title or attribute block on one line indented below it, and an abbreviation expansion continues on indented lines. An include looks like `{{ chapter.crv #intro }}` and expands only when the host enables a resolver and root. `{{ #intro }}` with no path is reserved: it renders as text and lint reports `reserved-syntax`. See [includes](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/includes.md).
+Attributes attach forward without a blank. Definitions need a block boundary. Link definitions own their indented title and attributes, together or on consecutive lines, title first. Indent abbreviation continuations. Includes like `{{ chapter.crv #intro }}` need a resolver and root. `{{ #intro }}` with no path is reserved: it renders as text and lint reports `reserved-syntax`. See [includes](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/includes.md).
 
 ## Snippets
 
@@ -154,7 +154,7 @@ Line 1 may open frontmatter with a bare `---`. After line 1, `---` glued to a fo
 
 ## Changed in 0.2
 
-`+` continuation, bare underline/strike/highlight, hyphen or underscore thematic breaks, tilde code fences, and GFM separator headers no longer have their 0.1 meanings. Captions and terms no longer take unindented lines: only a paragraph does, and every other block except a fenced one continues only on lines indented past its marker. For source migration, read [migration](traps-migration.md).
+`+` continuation, bare underline/strike/highlight, hyphen or underscore thematic breaks, tilde code fences, and GFM separator headers no longer have their 0.1 meanings. Captions and terms require deeper indentation for continuation. Paragraphs and open line-block stanzas can take lazy lines. An unowned heading, quote, attribute line or definition ends the stanza (C2-B-024). See [migration](traps-migration.md).
 
 ## Rendered example
 

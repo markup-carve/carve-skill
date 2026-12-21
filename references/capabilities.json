@@ -11,10 +11,21 @@
   "htmlImport": true,
   "astSchema": "3.0",
   "referenceOnly": [
-    "upgrade",
-    "Markdown/GFM/Djot importers (@markup-carve/carve/import)",
-    "Markdown/plain/ANSI exports (@markup-carve/carve/export)",
-    "standard extensions (@markup-carve/carve/extensions)"
+    "upgrade"
+  ],
+  "allEngines": {
+    "imports": ["HTML", "BBCode", "Markdown", "GFM", "Djot"],
+    "exports": ["Markdown", "plain text", "ANSI"],
+    "standardExtensions": true,
+    "phpOptionalPackages": {
+      "league/commonmark": ["Markdown", "GFM"],
+      "php-collective/djot": ["Djot"]
+    }
+  },
+  "javascriptEntries": [
+    "@markup-carve/carve/import",
+    "@markup-carve/carve/export",
+    "@markup-carve/carve/extensions"
   ],
   "removedFromShared02": [
     "Markdown writer",

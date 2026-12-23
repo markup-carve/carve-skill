@@ -23,7 +23,21 @@ export function readPinnedSpec(path) {
   return git('show', `${commit}:${path}`)
 }
 
-export function listPinnedSpec(directory) {
+// One git process for the whole directory: it can hold hundreds of files.
+export function readPinnedSpecDirectory(directory) {
   ensureCommit()
-  return git('ls-tree', '--name-only', commit, `${directory}/`).toString().trim().split('\n').filter(Boolean)
+  const paths = git('ls-tree', '--name-only', commit, `${directory}/`).toString().trim().split('\n').filter(Boolean)
+  const output = execFileSync('git', ['-C', checkout, 'cat-file', '--batch'], {
+    input: paths.map(path => `${commit}:${path}\n`).join(''),
+    maxBuffer: 64 * 1024 * 1024,
+  })
+  let offset = 0
+  return paths.map(path => {
+    const headerEnd = output.indexOf('\n', offset)
+    const [, type, size] = output.toString('utf8', offset, headerEnd).split(' ')
+    if (type !== 'blob') throw new Error(`${path} is not a file at ${commit}`)
+    const start = headerEnd + 1
+    offset = start + Number(size) + 1
+    return { path, content: output.subarray(start, start + Number(size)) }
+  })
 }

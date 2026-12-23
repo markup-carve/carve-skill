@@ -8,7 +8,7 @@ In multiline image alt text, escape a list marker with content at the start of e
 
 ## Paragraph boundaries
 
-A heading, quote, definition, or attribute-looking line directly under paragraph text can continue that paragraph. Add a blank line before the new block. A table row, code fence, or star thematic break has different interruption rules. Check [C2-B paragraphs](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-blocks.md#paragraphs-and-interrupters) when editing inside an open container.
+A heading, quote, first list, definition, or attribute-looking line directly under paragraph text can continue that paragraph. Add a blank line before the new block. A table row, a star thematic break, or a code, div, or comment fence interrupts the paragraph. Inside an open list, so does a sibling marker, or an indented bullet, bare dot, or number 1, which starts a nested list (C2-B-015). In a div, an indented one needs a list or description opened in that div (C2-B-235). A `::` or `:` marker does so only in an open description list. Check [C2-B paragraphs](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-blocks.md#paragraphs-and-interrupters) when editing inside an open container.
 
 ## Headings and ids
 
@@ -16,7 +16,7 @@ A heading, quote, definition, or attribute-looking line directly under paragraph
 
 ## Lists and comments
 
-A list marker needs content, except when an effective `+` on its marker line takes the qualifying next physical line. `+` is not a bullet. An effective column-0 `+` attaches the next eligible block to an open list item or quote; otherwise it is text. Indent ordinary following blocks to the item's content column. `%%` starts a line comment; `%%%` opens a comment block and `{% ... %}` is an inline comment. A comment can affect line ownership, so inspect nearby boundaries after editing.
+A list marker needs content. A `+` on the marker line, as in `- +`, joins the very next line to the marker without adding a blank line. That line must start at column 0 and cannot be a sibling marker, an attribute line, or a `%%` line comment; otherwise the `+` is text. `+` is not a bullet. An effective column-0 `+` attaches the next eligible block to an open list item or quote; otherwise it is text. Indent ordinary following blocks to the item's content column. `%%` starts a line comment; `%%%` opens a comment block and `{% ... %}` is an inline comment. A comment can affect line ownership, so inspect nearby boundaries after editing.
 
 ## Typography and symbols
 

@@ -39,7 +39,7 @@ A paragraph with /emphasis/ and *strong text*.
 ***
 ```
 
-A heading may also use `#` through `######`. Most block openers need a blank line after paragraph text. Table rows, code fences, and star breaks can interrupt. An attribute line attaches to the next eligible block when no blank line separates them.
+A heading may also use `#` through `######`. Most block openers need a blank line after paragraph text. Table rows, star breaks, and code, div, or comment fences can interrupt. A list marker interrupts only inside an open list. An attribute line attaches to the next eligible block when no blank line separates them.
 
 ## Lists and descriptions
 

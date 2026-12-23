@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readPinnedSpec } from '../scripts/pinned-spec.mjs'
+import { readPinnedSpec, readPinnedSpecDirectory } from '../scripts/pinned-spec.mjs'
 
 const read = path => readPinnedSpec(`spec/0.2/${path}`).toString('utf8')
 const chapters = ['syntax-blocks', 'syntax-inline', 'html', 'ast', 'writer', 'includes', 'tooling', 'extensions', 'import-html', 'source-layout']
@@ -25,7 +25,9 @@ test('0.2 conformance cases cite existing clauses', () => {
       for (const match of read(`${chapter}.md`).matchAll(/^\*\*(?:Exception )?(C2-[A-Z]-\d{3})\*\*/gm)) ids.add(match[1])
     }
   }
-  const cases = JSON.parse(read('conformance/clause-cases.json')).cases
+  const cases = readPinnedSpecDirectory('spec/0.2/conformance/clause-cases')
+    .filter(({ path }) => path.endsWith('.json'))
+    .flatMap(({ content }) => JSON.parse(content.toString('utf8')).cases)
   assert.ok(cases.length > 100, `only ${cases.length} cases found`)
   for (const row of cases) {
     assert.ok(row.clauses.length > 0, `${row.id} cites no clause`)

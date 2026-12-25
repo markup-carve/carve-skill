@@ -4,7 +4,7 @@
 
 Carve uses `/emphasis/` and `*strong*`. Markdown `**strong**` is not the native strong form. Underline, strike, and highlight require `{_text_}`, `{~text~}`, and `{=text=}`. Superscript and subscript require `{^text^}` and `{,text,}`. Bare punctuation can be literal even when the same symbol has a braced form. See [C2-I inline delimiters](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-inline.md#emphasis-and-strong).
 
-In multiline image alt text, escape a list marker with content at the start of each later line so the writer preserves it as text (C2-W-097).
+In multiline image alt text, escape a list marker with content at the start of each later line so the writer preserves it as text (C2-W-097). `%%` in alt text is text, not a comment, as in `![100 %% wool](a.png)` (C2-I-074).
 
 ## Paragraph boundaries
 
@@ -21,6 +21,8 @@ A list marker needs content. A `+` on the marker line, as in `- +`, joins the ve
 ## Typography and symbols
 
 Smart punctuation and named symbols are specified in [inline syntax](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-inline.md) and [smart punctuation data](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/data/smart-punctuation.json). In the 0.2.3 cut, `--->`, `<---`, `<--->`, `===>`, `<===`, and `<===>` render as long arrows; `<=>` stays text. Render a symbol example before promising a particular glyph. Escape a punctuation run when literal bytes matter.
+
+A straight quote directly behind `:` or `=` opens in 0.2.3. In later releases it closes before whitespace, the end of the content, a closing mark or bracket, or one of `.,;:!?)]`: `"Note:" x` gives `“Note:” x`, and `key:"value"` still opens (C2-I-104). A straight quote is not in that list, so type the curly glyphs at the end of `'He said "Note:"'`, or wherever the guess is wrong.
 
 ```crv
 a ---> b, c <===> d, e <=> f.

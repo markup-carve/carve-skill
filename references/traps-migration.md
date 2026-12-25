@@ -10,6 +10,8 @@ For `# H {#id .cls}`, the U-256 map gives `= H \{#id .cls}`. The 0.2.3 CLI write
 
 U-450 preserves the old arrow and comparison glyphs. For example, `a <=> b, x >>= 1` becomes `a ⇔ b, x >≥ 1` when the full document renders identically.
 
+U-451, after 0.2.3, keeps the opening glyph 0.1 gave a quote behind `:` or `=`: `"Note:" x` becomes `"Note:“ x`. Type `"` again to get the closing quote.
+
 Look first at block boundaries, `+` lines, list tightness, thematic breaks, fences, table headers, inline delimiters, and raw HTML. Update integrations separately: in the 0.2.3 release cut the package root `@markup-carve/carve` is the 0.2 API, and its `docs/api.md` maps each 0.1 call. Stored ASTs need contract 3.0: the root and envelope carry `"astVersion":"3.0"`, and a 3.0 reader refuses 1.x and 2.x trees. Use `migrateTree` to convert old trees. Node identity is a host-supplied core `id` field, distinct from an authored `attrs.id`; parsers do not generate it. Existing 0.1 tree and patch wire formats are incompatible with the 0.2 APIs. The 0.2 API does provide `createEditorSession`, JSON Patch with `diffTree` and `applyPatch`, reversible tree patches, and typed change summaries; use their 3.0 contracts rather than assuming these workflows were removed.
 
 ## Worked 0.2 example

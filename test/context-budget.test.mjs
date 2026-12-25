@@ -32,7 +32,7 @@ test('published progressive-disclosure profiles stay exact', () => {
         Math.max(...trapTokens) +
         tokens('traps-migration.md'),
     },
-    { routine: 2991, foundations: 1581, blocks: 1648, structure: 1671, largestMigration: 4702 },
+    { routine: 2996, foundations: 1722, blocks: 1819, structure: 1712, largestMigration: 4906 },
     'update the published profile table when routed references change',
   )
 })

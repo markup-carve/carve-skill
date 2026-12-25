@@ -2,7 +2,7 @@
 
 ## Ownership and columns
 
-0.2 uses the block chapter's content columns and line shapes. A child block belongs to its open list item, quote, description, footnote, or div only when the relevant prefix and column rules accept it. A column-0 `+` after an open list item or quote can attach the next eligible flush-left block: `- Step` / `+` / `- detail` makes a nested list. A refused `+` is text. For ordinary continuation, indent to the owner's content column, then render to verify. See [line shapes](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/data/line-shapes.json), [container ownership](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-blocks.md#container-ownership-and-stripping), and [plus attachment](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-blocks.md#attaching-a-block-with-plus).
+0.2 uses the block chapter's content columns and line shapes. A child block belongs to its open list item, quote, description, footnote, or div only when the relevant prefix and column rules accept it. A column-0 `+` after an open list item or quote can attach the next eligible flush-left block: `- Step` / `+` / `- detail` makes a nested list. A refused `+` is text. For ordinary continuation, indent to the owner's content column, then render to verify. A footnote body is the exception: `fmt` writes its later blocks, and later markers of a list on its marker line, two columns from the footnote marker, unless the body starts with a `::` term (C2-W-024). See [line shapes](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/data/line-shapes.json), [container ownership](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-blocks.md#container-ownership-and-stripping), and [plus attachment](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-blocks.md#attaching-a-block-with-plus).
 
 ## Fences
 
@@ -14,11 +14,11 @@ Backticks open code fences; tilde runs are ordinary text. Colon fences open divs
 
 ## Tables
 
-Use `|=` for header cells and a brace prefix for alignment, such as `|={>}`. A GFM separator line is a body row, not a header declaration. Preserve the table's column count and span marks. To make a CSV or TSV fence a table, give it the table attribute. See [table rules](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-blocks.md#tables).
+Use `|=` for header cells and a brace prefix for alignment, such as `|={>}`. A GFM separator line is a body row, not a header declaration. Preserve the table's column count and span marks. A `+` row continues the row above, cell by cell, joined with a space. A hard break in a cell needs a `+` continuation row, and no inline form crosses that row: close a mark before the backslash and open it again below, `| *a*\ |` above `+ *b* |` (C2-B-223, C2-W-067). To make a CSV or TSV fence a table, give it the table attribute. See [table rules](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-blocks.md#tables).
 
 ## Line-preserving content
 
-`::: |` retains source lines as a line block; `::: \` is a hard-break block. They differ in how their bodies parse. Use the [sigil div clauses](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-blocks.md#sigil-divs) when a line break affects meaning.
+`::: |` retains source lines as a line block; `::: \` is a hard-break block. They differ in how their bodies parse. `::: \` has no place for a name; for a named div, put `{.hardbreaks}` above `::: details` (C2-W-081). Use the [sigil div clauses](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-blocks.md#sigil-divs) when a line break affects meaning.
 
 ## Worked 0.2 example
 

@@ -6,7 +6,7 @@
 
 ## Definitions and links
 
-A reference definition starts at a block boundary. A link definition can take a title, an attribute block or both on the next indented line. They can also occupy two consecutive indented lines, title first and attributes second. The brace line belongs to the definition. A reference use resolves by the 0.2 label rules; unresolved forms can remain text and report diagnostics. `</#id>` is a cross-reference, not a literal path. Link destinations and images follow the HTML URL policy, which the host chooses. See [inline references](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-inline.md#reference-resolution).
+A reference definition starts at a block boundary. A link definition can take a title, an attribute block or both on the next indented line. They can also occupy two consecutive indented lines, title first and attributes second. The brace line belongs to the definition. Classes of a definition and its reference add up. The reference's id and keys win over the definition's, and after 0.2.3 so does its language (C2-I-082). A reference use resolves by the 0.2 label rules; unresolved forms can remain text and report diagnostics. `</#id>` is a cross-reference, not a literal path. Link destinations and images follow the HTML URL policy, which the host chooses. See [inline references](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-inline.md#reference-resolution).
 
 ## Footnotes and captions
 

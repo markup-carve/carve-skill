@@ -76,7 +76,7 @@ Backtick fences make code. A language follows the opener without a space. Colon 
 ^ Inventory
 ```
 
-`|=` marks a header cell; the brace prefix holds alignment. A GFM separator row is data in 0.2. `{header-rows=N}` on a pipe table puts its first N rows in the head (C2-B-186). Captions follow an eligible table, image, code, or math block. A caption continues only on lines indented past its `^`; an unindented line starts the next block. See the [table rules](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-blocks.md#tables) for spans, attributes, and delimited CSV or TSV tables.
+`|=` marks a header cell; the brace prefix holds alignment. A GFM separator row is data. `{header-rows=N}` on a pipe table puts its first N rows in the head (C2-B-186). A `+` row continues the cells above; a backslash keeps the line break: `| a\ |` above `+ b |`. Captions follow an eligible table, image, code, or math block. A caption continues only on lines indented past its `^`; an unindented line starts the next block. See the [table rules](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-blocks.md#tables) for spans, attributes, and delimited CSV or TSV tables.
 
 ## Attributes, definitions, includes
 
@@ -131,7 +131,7 @@ Text.[^1]
 [^1]: {%%}
 ```
 
-A note marker needs content on its line. For a note with no text, write an empty braced comment, `{%%}`: it renders nothing and keeps the reference resolved. An imported note whose only content was its backlink gets the same body (C2-M-063).
+A note marker needs content on its line. For a note with no text, write an empty braced comment, `{%%}`: it renders nothing and keeps the reference resolved.
 
 ## Frontmatter and metadata blocks
 

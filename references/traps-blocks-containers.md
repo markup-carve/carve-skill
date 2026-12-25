@@ -14,7 +14,7 @@ Backticks open code fences; tilde runs are ordinary text. Colon fences open divs
 
 ## Tables
 
-Use `|=` for header cells and a brace prefix for alignment, such as `|={>}`. A GFM separator line is a body row, not a header declaration. Preserve the table's column count and span marks. A `+` row continues the row above, cell by cell, joined with a space. A hard break in a cell needs a `+` continuation row, and no inline form crosses that row: close a mark before the backslash and open it again below, `| *a*\ |` above `+ *b* |` (C2-B-223, C2-W-067). To make a CSV or TSV fence a table, give it the table attribute. See [table rules](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-blocks.md#tables).
+Use `|=` for header cells and a brace prefix for alignment, such as `|={>}`. A GFM separator line is a body row, not a header declaration. Preserve the table's column count and span marks. A `+` row continues the row above, cell by cell, joined with a space. Content behind a hard break in a cell goes on a `+` row, and no inline form crosses that row: close a mark before the backslash and open it again below, `| *a*\ |` above `+ *b* |` (C2-B-223, C2-W-067). To make a CSV or TSV fence a table, give it the table attribute. See [table rules](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-blocks.md#tables).
 
 ## Line-preserving content
 

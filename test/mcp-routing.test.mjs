@@ -17,7 +17,7 @@ test('the default context selects MCP without loading the complete workflow', ()
 test('conditional routing covers read, lint, structural edit, migration, publishing, and write paths', () => {
   for (const capability of [
     'carve://guide', 'carve://rules/{ruleId}', 'carve_lint', 'carve_parse',
-    'carve_migrate', 'carve_diagnose_and_fix', 'carve_plan_ast_edit',
+    'carve_upgrade', 'carve_diagnose_and_fix', 'carve_plan_ast_edit',
     'carve_check_targets', 'carve_review_workspace', 'carve_reference_graph',
     'carve_prepare_workspace_edits', 'carve_workspace_info',
     'expectedSha256',

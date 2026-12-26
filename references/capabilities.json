@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "dialect": "Carve 0.2.3",
   "status": "spec and engines published",
-  "spec": "markup-carve/carve main aa773678b72a5cefa1d8a915529a65c212d15df3 spec/0.2",
+  "spec": "markup-carve/carve main e4b30073c9e7de2b0c72c6283459a4c6c60b9619 spec/0.2",
   "referenceEngine": "@markup-carve/carve 0.2.3",
   "cli": "carve (installed package @markup-carve/carve 0.2.3)",
   "api": "@markup-carve/carve (package root); entries ./node, ./import, ./export, ./extensions",
@@ -86,7 +86,7 @@
       "html": "<th scope=\"col\">Name</th>"
     }
   },
-  "specCommit": "aa773678b72a5cefa1d8a915529a65c212d15df3",
+  "specCommit": "e4b30073c9e7de2b0c72c6283459a4c6c60b9619",
   "astSpecUrl": "https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/ast.md",
   "cliInstall": "npm i -g @markup-carve/carve@0.2.3",
   "specTag": "0.2.3"

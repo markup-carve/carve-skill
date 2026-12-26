@@ -1,6 +1,6 @@
 # Carve 0.2 syntax
 
-This card summarizes the pinned 0.2.3 [block](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-blocks.md) and [inline](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-inline.md) chapters, which decide edge cases. The 0.2 [cheat sheet](https://github.com/markup-carve/carve/blob/0.2.3/docs/cheatsheet.md) is the short upstream card.
+This card summarizes the 0.2.3 [block](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-blocks.md) and [inline](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-inline.md) chapters, which decide edge cases. The [cheat sheet](https://github.com/markup-carve/carve/blob/0.2.3/docs/cheatsheet.md) is the short upstream card.
 
 ## Inline
 
@@ -76,7 +76,7 @@ Backtick fences make code. A language follows the opener without a space. Colon 
 ^ Inventory
 ```
 
-`|=` marks a header cell; the brace prefix holds alignment. A GFM separator row is data. `{header-rows=N}` on a pipe table puts its first N rows in the head (C2-B-186). A `+` row continues the cells above; a backslash keeps the line break: `| a\ |` above `+ b |`. Captions follow an eligible table, image, code, or math block. A caption continues only on lines indented past its `^`; an unindented line starts the next block. See the [table rules](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-blocks.md#tables) for spans, attributes, and delimited CSV or TSV tables.
+`|=` marks a header cell; the brace prefix holds alignment. A GFM separator is data. `{header-rows=N}` on a pipe table puts its first N rows in the head (C2-B-186). A `+` row continues the cells above; a backslash keeps the line break: `| a\ |` above `+ b |`. Captions follow a table, image, quote, code, math block or figure group. A caption continues only on lines indented past its `^`; an unindented line starts the next block. See the [table rules](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-blocks.md#tables) for spans, attributes, and delimited CSV or TSV tables.
 
 ## Attributes, definitions, includes
 
@@ -105,7 +105,7 @@ Install {{ $ver }} today.
 <p>0.2.2</p>
 ```
 
-A snippet definition is one line at column 0 outside every container: `{$name}:`, one space, and a one-line inline value. A name starts with an ASCII letter, digit or `_` and continues with those and `-`. Attributes go in the marker (`{$rel .badge}: ...`); an id there makes the line text. `{{ $name }}` needs one or more spaces on each side, copies the value inline, and alone on its line becomes its own paragraph, so a bare `{{ $name }}` line is a snippet use, never an include. Lint reports unknown, unused and duplicate names. See [snippets](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-blocks.md) (C2-B-236, C2-B-237, C2-I-128).
+A snippet definition is one line at column 0 outside every container: `{$name}:`, one space, and a one-line inline value. A name starts with an ASCII letter, digit or `_` and continues with those and `-`. Attributes go in the marker (`{$rel .badge}: ...`); an id there makes the line text. `{{ $name }}` needs one or more spaces on each side, copies the value inline, and alone on its line becomes its own paragraph, so a bare `{{ $name }}` line is a snippet use, never an include. Lint reports unused and duplicate names, `render` unknown ones. See [snippets](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-blocks.md) (C2-B-236, C2-B-237, C2-I-128).
 
 ## Extension lines and names
 

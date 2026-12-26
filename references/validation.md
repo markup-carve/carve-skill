@@ -23,7 +23,7 @@ Since 0.2.3 the eight style rules are off by default: `block-opener-overindented
 carve lint --rules '{"heading-marker-mixed":"on","plus-attach":"on"}' page.crv
 ```
 
-The [validation guide](https://github.com/markup-carve/carve/blob/0.2.3/docs/validation.md) has the full style profile. `fix` and `lint --fix` apply only rules that are on, so `plus-attach` fixes need the same `--rules` map.
+The [validation guide](https://github.com/markup-carve/carve/blob/0.2.3/docs/validation.md) has the full style profile. `fix` and `lint --fix` apply only rules that are on, so `plus-attach` fixes need the same `--rules` map. After 0.2.3, a fix that would break a reference or point it at another definition is left out and its finding stays: change the label at the reference and at its definition by hand (C2-T-049). 0.2.3 can retarget a reference without a report, so check the links after a fix there.
 
 For a fence such as `` ```js {1,3} showLineNumbers=42 ``, `lint --fix` moves the options to `{.line-numbers data-highlight=1,3 data-line-start=42}` above the fence. Existing keys win. An unknown word leaves the suffix unchanged for review (C2-T-049).
 

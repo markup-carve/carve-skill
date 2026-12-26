@@ -10,7 +10,7 @@ A reference definition starts at a block boundary. A link definition can take a 
 
 ## Footnotes and captions
 
-`[^note]` refers to a footnote definition. Captions begin `^ ` after an eligible figure, table, code block, or math block. A caption continues only on lines indented past its `^`, as a heading does; an unindented line starts the next block, and a second `^` line directly below a caption is text that `unattached-caption` reports. Inspect generated HTML for note placement and caption numbering. See [HTML footnotes](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/html.md#footnotes) and [block captions](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-blocks.md#captions).
+`[^note]` refers to a footnote definition. Captions begin `^ ` directly below an image, table, code block, quote, math block, figure group, or an include with `@code` (C2-B-147). A caption continues only on lines indented past its `^`, as a heading does; an unindented line starts the next block, and a second `^` line directly below a caption is text that `unattached-caption` reports. Inspect generated HTML for note placement and caption numbering. See [HTML footnotes](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/html.md#footnotes) and [block captions](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-blocks.md#captions).
 
 When a registered extension claims a captioned code block, the caption stays with the extension node and its `<figure>` (C2-X-082). Check the rendered figure and cross-reference when an extension changes the block's output.
 
@@ -20,7 +20,7 @@ An attribute line sits immediately before its target; an inline attribute block 
 
 ## Includes
 
-Includes need a resolver and an allowed root. Selection by section, lines, region, or code mode changes which content is read. `fmt` does not expand directives; `carve flatten` is the one source-writing command that does. A failed resolution is diagnostic information. See [includes](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/includes.md) and [tooling](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/tooling.md).
+Includes need a resolver and an allowed root. Selection by section, lines, region, or code mode changes which content is read. `fmt` does not expand directives; `carve flatten` is the one source-writing command that does. A failed resolution is diagnostic information. The accepted texts of one expansion add up to at most 8 MiB; a file that would pass that is read, then refused, and does not count. After 0.2.3 at most 1000 includes are tested, repeated and refused ones counted. An include refused by either cap stays unexpanded with `include-budget`. A host may lower the caps, never raise them (C2-N-065, C2-N-067). See [includes](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/includes.md) and [tooling](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/tooling.md).
 
 ## Worked 0.2 example
 

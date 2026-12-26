@@ -16,9 +16,9 @@ Read [syntax](references/syntax.md). Consult the [foundation](references/traps-f
 - `/emphasis/` and `*strong*` are distinct. Underline, strike, and highlight use `{_x_}`, `{~x~}`, and `{=x=}`. Bare `_`, `~`, and `=` are text.
 - Headings begin with `=` or `#` followed by one space. Put a blank line before a heading, quote, definition, or attribute line following paragraph text.
 - List markers need content unless `+` supplies it from the next line. Column-0 `+` can attach a block to an open item or quote. Refused `+` is text. Indent children to the content column. Only blanks between items loosen lists. A standalone `+` inside one item leaves it tight.
-- A thematic break is `***`. Use backtick code fences and native `|=` table headers; GFM separator rows are data.
+- A thematic break is `***`. Use backtick code fences and native `|= Name |` table headers; GFM separator rows are data.
 - Attribute lines precede the block they decorate without a blank line. Cell alignment uses a brace prefix such as `|={>}`.
-- `::name[label]{attrs}` alone on a line is a block extension, such as an embed. `{$name}: value` at column 0 defines a snippet; `{{ $name }}` uses it.
+- At a block boundary, a `::name[label]{attrs}` line is a block extension, such as an embed, and a column-0 `{$name}: value` line defines a snippet; `{{ $name }}` uses it.
 - Raw HTML is escaped by default. Includes need a resolver and an allowed root.
 
 ## Validate

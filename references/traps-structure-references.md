@@ -10,13 +10,13 @@ A reference definition starts at a block boundary. A link definition can take a 
 
 ## Footnotes and captions
 
-`[^note]` refers to a footnote definition. Captions begin `^ ` directly below an image, table, code block, quote, math block, figure group, or an include with `@code` (C2-B-147). A caption continues only on lines indented past its `^`, as a heading does; an unindented line starts the next block, and a second `^` line directly below a caption is text that `unattached-caption` reports. Inspect generated HTML for note placement and caption numbering. See [HTML footnotes](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/html.md#footnotes) and [block captions](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-blocks.md#captions).
+`[^note]` refers to a footnote definition. Captions begin `^ ` directly below an image, table, code block, quote, math block, figure group, or an include with `@code` (C2-B-147). A caption continues only on lines indented past its `^`, as a heading does; an unindented line starts the next block, and a second `^` line at the same column directly below a caption is text that `unattached-caption` reports. Inspect generated HTML for note placement and caption numbering. See [HTML footnotes](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/html.md#footnotes) and [block captions](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-blocks.md#captions).
 
 When a registered extension claims a captioned code block, the caption stays with the extension node and its `<figure>` (C2-X-082). Check the rendered figure and cross-reference when an extension changes the block's output.
 
 ## Attributes and cells
 
-An attribute line sits immediately before its target; an inline attribute block follows its inline target. Cell alignment uses brace prefixes. Semantic span keys such as `kbd`, `abbr`, and `time` can change the HTML element, so verify the resulting tree and HTML. See [HTML attributes](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/html.md#attributes).
+An attribute line sits before its target with no blank line between; an inline attribute block follows its inline target. Cell alignment uses brace prefixes. Semantic span keys such as `kbd`, `abbr`, and `time` can change the HTML element, so verify the resulting tree and HTML. See [HTML attributes](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/html.md#attributes).
 
 ## Includes
 

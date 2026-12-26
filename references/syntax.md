@@ -78,7 +78,7 @@ Backtick fences make code. A language follows the opener without a space. Colon 
 ^ Sales by region
 ```
 
-A cell that holds only `<` joins the cell to its left, only `^` the cell above. Every row keeps the full number of cells. No cell can span both ways (C2-B-172).
+A cell that holds only `<` joins the cell to its left, only `^` the cell above. Every row keeps the full number of cells. No cell can span both ways or cross between head, body and foot rows (C2-B-172, C2-B-174).
 
 `|=` marks a header cell; a brace prefix holds alignment: `|={>} Qty |`. A GFM separator is data. `{header-rows=N}` on a pipe table puts its first N rows in the head (C2-B-186). A `+` row continues the cells above; a backslash keeps the line break: `| a\ |` above `+ b |`. Captions follow a table, image, quote, code, math block or figure group. A caption continues only on lines indented past its `^`. See the [table rules](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-blocks.md#tables) for attributes and delimited CSV or TSV tables.
 

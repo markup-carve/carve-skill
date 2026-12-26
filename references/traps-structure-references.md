@@ -20,7 +20,7 @@ An attribute line sits immediately before its target; an inline attribute block 
 
 ## Includes
 
-Includes need a resolver and an allowed root. Selection by section, lines, region, or code mode changes which content is read. `fmt` does not expand directives; `carve flatten` is the one source-writing command that does. A failed resolution is diagnostic information. One expansion reads at most 8 MiB of included text and, after 0.2.3, at most 1000 includes; repeated and refused ones count too. Past either cap an include stays unexpanded with `include-budget`. A host may lower the caps, never raise them (C2-N-065, C2-N-067). See [includes](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/includes.md) and [tooling](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/tooling.md).
+Includes need a resolver and an allowed root. Selection by section, lines, region, or code mode changes which content is read. `fmt` does not expand directives; `carve flatten` is the one source-writing command that does. A failed resolution is diagnostic information. The accepted texts of one expansion add up to at most 8 MiB; a file that would pass that is read, then refused, and does not count. After 0.2.3 at most 1000 includes are tested, repeated and refused ones counted. An include refused by either cap stays unexpanded with `include-budget`. A host may lower the caps, never raise them (C2-N-065, C2-N-067). See [includes](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/includes.md) and [tooling](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/tooling.md).
 
 ## Worked 0.2 example
 

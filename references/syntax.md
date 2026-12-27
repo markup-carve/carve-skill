@@ -95,7 +95,7 @@ An introduction.
 Read [guide][].
 ```
 
-An attribute line stands directly above its block; a heading's `{#id}` goes there too, never behind the heading text. Definitions need a block boundary at column 0 outside every container. Link definitions own their indented title and attributes, together or on consecutive lines, title first. Indent abbreviation continuations. Includes like `{{ chapter.crv #intro }}` need a resolver and root. `{{ #intro }}` with no path is reserved: it renders as text and lint reports `reserved-syntax`. See [includes](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/includes.md).
+An attribute line stands directly above its block; a heading's `{#id}` goes there too, never behind the heading text. Without one, the id keeps the capitals: link `== Battery Types` as `</#Battery-Types>`. Definitions need a block boundary at column 0 outside every container. Link definitions own their indented title and attributes, together or on consecutive lines, title first. Indent abbreviation continuations. Includes like `{{ chapter.crv #intro }}` need a resolver and root. `{{ #intro }}` with no path is reserved: it renders as text and lint reports `reserved-syntax`. See [includes](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/includes.md).
 
 ## Snippets
 

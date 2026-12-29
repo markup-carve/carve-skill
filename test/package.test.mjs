@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { spawnSync } from 'node:child_process'
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { execFileSync, spawnSync } from 'node:child_process'
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -71,12 +71,39 @@ test('packed skill has no links outside its installed bundle', () => {
   assert.deepEqual(broken, [])
 })
 
-test('published spec links target existing files and anchors at the spec pin', () => {
+test('published spec links target existing files and anchors at the release tag', () => {
   const check = spawnSync(process.execPath, [join(root, 'scripts', 'spec-links.mjs')], {
     cwd: root,
     encoding: 'utf8',
   })
   assert.equal(check.status, 0, check.stderr)
+})
+
+test('the link check reads the files and heading slugs of the release tag, as GitHub does', () => {
+  const work = mkdtempSync(join(tmpdir(), 'spec-links-'))
+  const spec = join(work, 'spec')
+  for (const dir of ['scripts', 'references', 'spec']) mkdirSync(join(work, dir))
+  cpSync(join(root, 'scripts', 'spec-links.mjs'), join(work, 'scripts', 'spec-links.mjs'))
+  const git = (...args) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid',
+    '-c', 'commit.gpgsign=false', '-c', 'tag.gpgsign=false', ...args], { cwd: spec })
+  git('init', '-q')
+  writeFileSync(join(spec, 'a.md'), '## Core rule\n\n## Long title {#short}\n')
+  git('add', '.')
+  git('commit', '-qm', 'release')
+  git('tag', '9.9.9')
+  writeFileSync(join(spec, 'a.md'), '## Later rule\n')
+  git('commit', '-qam', 'later')
+  writeFileSync(join(work, 'references', 'capabilities.json'), '{"specTag":"9.9.9"}')
+  const check = (anchor) => {
+    writeFileSync(join(work, 'references', 'page.md'),
+      `[a](https://github.com/markup-carve/carve/blob/9.9.9/a.md#${anchor})\n`)
+    return spawnSync(process.execPath, [join(work, 'scripts', 'spec-links.mjs')], { encoding: 'utf8' })
+  }
+  for (const anchor of ['core-rule', 'long-title-short']) {
+    const result = check(anchor)
+    assert.equal(result.status, 0, result.stderr)
+  }
+  for (const anchor of ['later-rule', 'short']) assert.match(check(anchor).stderr, new RegExp(`missing #${anchor} `))
 })
 
 test('the published bundle includes the complete reference directory', () => {

@@ -13,7 +13,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Improvements
 
-- The skill is read against the current Carve spec. It covers charts from tables, attributes of a single tab, the fix for a snippet in a heading id, note labels in the Markdown export, and all rules that are off by default.
+- The skill is read against the current Carve spec. It covers charts from tables, attributes of a single tab, the fix for a snippet in a heading id, note labels in the Markdown export, and more rules that are off by default.
 
 ## [0.2.3] - 2026-12-19
 

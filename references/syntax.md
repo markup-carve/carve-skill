@@ -19,7 +19,7 @@ This card summarizes the 0.2.3 [block](https://github.com/markup-carve/carve/blo
 | Attribute span | `[text]{.class}` |
 | Raw HTML | `` `<b>x</b>`{=html} ``; host must enable it |
 
-Bare `_`, `~`, and `=` are literal. Brace emphasis and strong inside words. Backslash escapes ASCII punctuation. Code spans preserve line breaks. They trim line-end spaces and one padding space beside a literal backtick. A backslash at a line end is a hard break; two trailing spaces are not. See the [inline chapter](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-inline.md) for pairing, references, symbols, citations, and typography.
+Bare `_`, `~`, and `=` are literal. Brace emphasis and strong inside words. Backslash escapes ASCII punctuation. Code spans preserve line breaks. They trim line-end spaces and one padding space beside a literal backtick. A backslash at a line end is a hard break; two trailing spaces are not. The inline chapter covers pairing, references, symbols, citations, and typography.
 
 ## Blocks
 
@@ -160,7 +160,7 @@ Line 1 may open frontmatter with a bare `---`. After line 1, `---` plus any ASCI
 
 ## Changed in 0.2
 
-`+` continuation, bare underline/strike/highlight, hyphen or underscore thematic breaks, tilde code fences, and GFM separator headers no longer have their 0.1 meanings. Captions and terms require deeper indentation for continuation. Paragraphs and open line-block stanzas can take lazy lines. An unowned heading, quote, attribute line or definition ends the stanza (C2-B-024). See [migration](traps-migration.md).
+Bare underline/strike/highlight, hyphen or underscore thematic breaks, tilde code fences, and GFM separator headers no longer have their 0.1 meanings. A column-0 `+` still attaches in items and quotes, but not in descriptions or footnotes (C2-B-242). Captions and terms require deeper indentation for continuation. Paragraphs and open line-block stanzas can take lazy lines. An unowned heading, quote, attribute line or definition ends the stanza (C2-B-024). See [migration](traps-migration.md).
 
 ## Rendered example
 

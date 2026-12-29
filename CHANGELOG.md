@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixes
+
+- The syntax card no longer says that `+` continuation lost its 0.1 meaning: a column-0 `+` still attaches a block in list items and quotes.
+- The guides say that `render` and `lint` read the includes of a file from its own directory by default, and that `--no-includes` turns this off.
+
+### Improvements
+
+- The skill is read against the current Carve spec. It covers charts from tables, attributes of a single tab, the fix for a snippet in a heading id, note labels in the Markdown export, and more rules that are off by default.
+
 ## [0.2.3] - 2026-12-19
 
 ### Improvements

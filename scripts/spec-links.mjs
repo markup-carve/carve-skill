@@ -5,11 +5,12 @@ import { fileURLToPath } from 'node:url'
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim()
-const { specCommit: pin, specTag: tag } = JSON.parse(readFileSync(join(root, 'references/capabilities.json'), 'utf8'))
-if (!/^[0-9a-f]{40}$/.test(pin)) throw new Error('missing spec commit')
-try { git('-C', 'spec', 'cat-file', '-e', `${pin}^{commit}`) }
-catch { git('-C', 'spec', 'fetch', '--depth=1', 'origin', pin) }
-const ref = pin
+const { specTag: tag } = JSON.parse(readFileSync(join(root, 'references/capabilities.json'), 'utf8'))
+if (!/^\d+\.\d+\.\d+$/.test(tag)) throw new Error('missing spec tag')
+// The links open GitHub at this tag, so files and anchors are checked there, not at the spec pin.
+const ref = `refs/tags/${tag}`
+try { git('-C', 'spec', 'rev-parse', '--verify', '--quiet', `${ref}^{commit}`) }
+catch { git('-C', 'spec', 'fetch', '--depth=1', 'origin', 'tag', tag) }
 const base = `https://github.com/markup-carve/carve/blob/${tag}/`
 const pages = readdirSync(join(root, 'references'))
   .filter((name) => name.endsWith('.md'))
@@ -28,10 +29,10 @@ function verifyTarget(path, anchor) {
     catch { targets.set(path, null) }
   }
   const body = targets.get(path)
-  if (body === null) return `missing ${path} at ${ref}`
+  if (body === null) return `missing ${path} at ${tag}`
   if (!anchor) return null
   const headings = [...body.matchAll(/^#{1,6}\s+(.+)$/gm)].map((match) => slug(match[1]))
-  return headings.includes(anchor) ? null : `missing #${anchor} in ${path} at ${ref}`
+  return headings.includes(anchor) ? null : `missing #${anchor} in ${path} at ${tag}`
 }
 
 for (const page of pages) {
@@ -44,12 +45,12 @@ for (const page of pages) {
     })
   if (updated !== original) {
     if (process.argv.includes('--write')) writeFileSync(page, updated)
-    else failures.push(`${page}: spec links do not use pinned ref ${ref}`)
+    else failures.push(`${page}: spec links do not use ${tag}`)
   }
 }
 if (failures.length) {
   process.stderr.write(`${failures.join('\n')}\n`)
   process.exitCode = 1
 } else {
-  process.stdout.write(`Spec links match ${ref}; all targets and anchors exist.\n`)
+  process.stdout.write(`Spec links match ${tag}; all targets and anchors exist.\n`)
 }

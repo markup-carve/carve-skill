@@ -84,8 +84,11 @@ test('the link check reads the files and heading slugs of the release tag, as Gi
   const spec = join(work, 'spec')
   for (const dir of ['scripts', 'references', 'spec']) mkdirSync(join(work, dir))
   cpSync(join(root, 'scripts', 'spec-links.mjs'), join(work, 'scripts', 'spec-links.mjs'))
+  // An inherited GIT_DIR would point the fixture's commits at another repository.
+  const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith('GIT_')))
   const git = (...args) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid',
-    '-c', 'commit.gpgsign=false', '-c', 'tag.gpgsign=false', ...args], { cwd: spec })
+    '-c', 'commit.gpgsign=false', '-c', 'tag.gpgsign=false',
+    '-c', 'core.hooksPath=/dev/null', ...args], { cwd: spec, env })
   git('init', '-q')
   writeFileSync(join(spec, 'a.md'), '## Core rule\n\n## Long title {#short}\n')
   git('add', '.')
@@ -97,7 +100,7 @@ test('the link check reads the files and heading slugs of the release tag, as Gi
   const check = (anchor) => {
     writeFileSync(join(work, 'references', 'page.md'),
       `[a](https://github.com/markup-carve/carve/blob/9.9.9/a.md#${anchor})\n`)
-    return spawnSync(process.execPath, [join(work, 'scripts', 'spec-links.mjs')], { encoding: 'utf8' })
+    return spawnSync(process.execPath, [join(work, 'scripts', 'spec-links.mjs')], { encoding: 'utf8', env })
   }
   for (const anchor of ['core-rule', 'long-title-short']) {
     const result = check(anchor)

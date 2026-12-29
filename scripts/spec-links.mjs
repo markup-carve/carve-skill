@@ -30,7 +30,9 @@ function verifyTarget(path, anchor) {
   const body = targets.get(path)
   if (body === null) return `missing ${path} at ${ref}`
   if (!anchor) return null
-  const headings = [...body.matchAll(/^#{1,6}\s+(.+)$/gm)].map((match) => slug(match[1]))
+  // A heading may carry an explicit anchor, `## Title {#id}`, which replaces its slug.
+  const headings = [...body.matchAll(/^#{1,6}\s+(.+)$/gm)]
+    .map((match) => /\{#([^\s}]+)\}\s*$/.exec(match[1])?.[1] ?? slug(match[1]))
   return headings.includes(anchor) ? null : `missing #${anchor} in ${path} at ${ref}`
 }
 

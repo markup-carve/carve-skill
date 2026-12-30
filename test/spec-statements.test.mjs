@@ -82,12 +82,18 @@ test('a report path cannot name the input', () => {
 
 test('lint reports a pasted Markdown separator row by default', () => {
   const cli = join(root, 'node_modules/@markup-carve/carve/dist/cli.js')
-  const lint = (row, ...args) => spawnSync(process.execPath, [cli, 'lint', ...args, '-'], { input: `| a |\n${row}\n`, encoding: 'utf8' })
-  assert.match(lint('|---|').stdout + lint('|---|').stderr, /markdown-table-separator-row/)
-  assert.equal(lint('|--|').status, 0)
-  const upgrade = lint('|--|', '--upgrade')
-  assert.match(upgrade.stdout + upgrade.stderr, /deprecated-separator-row/)
-  assert.match(sentence('references/validation.md', '`deprecated-separator-row`'), /only `lint --upgrade`/)
+  const lint = (input, ...args) => {
+    const run = spawnSync(process.execPath, [cli, 'lint', ...args, '-'], { input, encoding: 'utf8' })
+    return run.stdout + run.stderr
+  }
+  const short = '| a |\n|--|\n'
+  assert.match(lint('| a |\n|---|\n'), /markdown-table-separator-row/)
+  assert.equal(lint(short), '')
+  assert.match(lint(short, '--upgrade'), /deprecated-separator-row/)
+  assert.match(lint(short, '--rules', '{"deprecated-separator-row":"on"}'), /deprecated-separator-row/)
+  assert.match(lint(`---\ncarve: 0.1\n---\n\n${short}`), /deprecated-separator-row/)
+  const text = sentence('references/validation.md', '`deprecated-separator-row`')
+  for (const way of ['--upgrade', '--rules', 'carve: 0.1']) assert.ok(text.includes(`\`${way}\``), way)
 })
 
 test('only list and description markers need the quote mark to interrupt', () => {

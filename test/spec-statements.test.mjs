@@ -51,14 +51,14 @@ test('a panel without its own number is a target in a numbered figure group', ()
   assert.match(panelRule, /target only when the group's caption has the mark/)
 })
 
-test('the first tab with `selected` is the open one', () => {
+test('the first tab with `selected` is selected at the start', () => {
   const tabs = ':::: tabs\n::: tab "A"\nx\n:::\n\n{selected}\n::: tab "B"\ny\n:::\n::::\n'
   assert.match(renderWith('carve.tabs', tabs), /id="tabs-1-1" checked/)
   const two = tabs.replace('{selected}', '{selected=false}').replace(/::::\n$/, '\n{selected}\n::: tab "C"\nz\n:::\n::::\n')
   const html = renderWith('carve.tabs', two)
   assert.match(html, /id="tabs-1-1" checked/)
   assert.match(html, /id="tabs-1-2">/)
-  assert.match(sentence('references/extensions.md', '`selected`'), /first tab .* whatever its value, is open at first/)
+  assert.match(sentence('references/extensions.md', '`selected`'), /first tab .* whatever its value, is selected at the start/)
   assert.match(sentence('references/extensions.md', 'of a single tab are dropped'), /other attributes/)
 })
 

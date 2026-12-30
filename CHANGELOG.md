@@ -10,6 +10,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - The syntax card no longer says that `+` continuation lost its 0.1 meaning: a column-0 `+` still attaches a block in list items and quotes.
 - The guides say that `render` and `lint` read the includes of a file from its own directory by default, and that `--no-includes` turns this off.
+- The README shows the install directory for Claude Code and how to check an installed copy for updates (#289).
+- The validation guide covers the lint rule for a pasted Markdown table separator row, and the Node.js version and PHP extensions that releases after 0.2.3 need (#289).
 
 ### Improvements
 

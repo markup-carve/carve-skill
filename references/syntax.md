@@ -100,15 +100,15 @@ An attribute line stands directly above its block; a heading's `{#id}` goes ther
 ## Snippets
 
 ```crv
-{$ver}: 0.2.2
+{$ver}: 1.4.0
 
 Install {{ $ver }} today.
 
 {{ $ver }}
 ```
 ```html
-<p>Install 0.2.2 today.</p>
-<p>0.2.2</p>
+<p>Install 1.4.0 today.</p>
+<p>1.4.0</p>
 ```
 
 A snippet definition is one line at column 0 outside every container: `{$name}:`, one space, and a one-line inline value. A name starts with an ASCII letter, digit or `_` and continues with those and `-`. Attributes go in the marker (`{$rel .badge}: ...`); an id there makes the line text. `{{ $name }}` needs one or more spaces on each side, copies the value inline, and alone at a block boundary becomes its own paragraph. Lint reports unused and duplicate names, `render` unknown ones. See [snippets](https://github.com/markup-carve/carve/blob/0.2.3/spec/0.2/syntax-blocks.md) (C2-B-236, C2-B-237, C2-I-128).

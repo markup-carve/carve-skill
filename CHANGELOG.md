@@ -21,10 +21,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Improvements
 
+- The skill is built on Carve 0.2.4. It teaches the closing quote in `"Note:"`, attributes on a tab panel, line breaks in table cells, page breaks in pasted documents, the cap of 1,000 includes with its `count` option, and report paths that cannot replace an input (#281, #283, #288, #290).
 - The syntax card shows merged table cells, hard breaks, task lists, numbered captions and pipes in cells (#284, #285).
-- The skill is read against the current Carve spec. It covers charts from tables, attributes of a single tab, the fix for a snippet in a heading id, note labels in the Markdown export, `lint --llms`, and more rules that are off by default (#279, #283, #288).
-- Behavior that changes after Carve 0.2.3 is marked as such: line breaks in table cells, quotes behind a colon, the language of a reference, page breaks in pasted documents, and the cap of 1,000 includes with its `count` option (#281, #283, #288).
-- The validation guide covers the lint rule for a pasted Markdown table separator row, and the Node.js version and PHP extensions that releases after 0.2.3 need (#289).
+- The skill is read against the Carve 0.2.4 spec. It covers charts from tables, attributes of a single tab, the fix for a snippet in a heading id, note labels in the Markdown export, `lint --llms`, and more rules that are off by default (#279, #283, #288).
+- The validation guide covers the lint rule for a pasted Markdown table separator row, and the Node.js version (20.19 or later) and PHP extensions that Carve 0.2.4 needs (#289).
 
 ## [0.2.3] - 2026-12-19
 

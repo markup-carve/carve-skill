@@ -1,7 +1,8 @@
 // Statements once worded against a clause: the text, the pinned spec and the engine must agree.
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import test from 'node:test'
 import { render } from '@markup-carve/carve'
@@ -59,7 +60,34 @@ test('the first tab with `selected` is selected at the start', () => {
   assert.match(html, /id="tabs-1-1" checked/)
   assert.match(html, /id="tabs-1-2">/)
   assert.match(sentence('references/extensions.md', '`selected`'), /first tab .* whatever its value, is selected at the start/)
-  assert.match(sentence('references/extensions.md', 'of a single tab are dropped'), /other attributes/)
+  assert.match(sentence('references/extensions.md', 'of a single tab go on its panel'), /other attributes/)
+  const attributed = renderWith('carve.tabs', tabs.replace('{selected}', '{#own .k data-x=1}'))
+  assert.match(attributed, /<div id="own" class="tab-panel k" data-x="1"/)
+})
+
+test('a quote behind an equals sign closes before a full stop', () => {
+  assert.equal(render('ext=".crv" key:"value" "Note:" x\n').trim(), '<p>ext=”.crv” key:“value” “Note:” x</p>')
+  assert.match(sentence('references/traps-foundations.md', 'ext=".crv"'), /closes too/)
+})
+
+test('a report path cannot name the input', () => {
+  const cli = join(root, 'node_modules/@markup-carve/carve/dist/cli.js')
+  const input = join(mkdtempSync(join(tmpdir(), 'carve-skill-')), 'page.crv')
+  writeFileSync(input, 'text\n')
+  const run = spawnSync(process.execPath, [cli, 'render', input, '--report-losses', input], { encoding: 'utf8' })
+  assert.equal(run.status, 2, run.stderr)
+  assert.equal(readFileSync(input, 'utf8'), 'text\n')
+  assert.match(sentence('references/validation.md', '`--report-losses` or `--report-includes` path'), /status 2 and changes no file/)
+})
+
+test('lint reports a pasted Markdown separator row by default', () => {
+  const cli = join(root, 'node_modules/@markup-carve/carve/dist/cli.js')
+  const lint = (row, ...args) => spawnSync(process.execPath, [cli, 'lint', ...args, '-'], { input: `| a |\n${row}\n`, encoding: 'utf8' })
+  assert.match(lint('|---|').stdout + lint('|---|').stderr, /markdown-table-separator-row/)
+  assert.equal(lint('|--|').status, 0)
+  const upgrade = lint('|--|', '--upgrade')
+  assert.match(upgrade.stdout + upgrade.stderr, /deprecated-separator-row/)
+  assert.match(sentence('references/validation.md', '`deprecated-separator-row`'), /only `lint --upgrade`/)
 })
 
 test('only list and description markers need the quote mark to interrupt', () => {

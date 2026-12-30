@@ -1,0 +1,70 @@
+// Statements once worded against a clause: the text, the pinned spec and the engine must agree.
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import test from 'node:test'
+import { render } from '@markup-carve/carve'
+import { readPinnedSpec } from '../scripts/pinned-spec.mjs'
+
+const root = resolve(import.meta.dirname, '..')
+const sentence = (path, needle) => {
+  const text = readFileSync(join(root, path), 'utf8')
+  const found = text.split(/(?<=\.)\s/).find(part => part.includes(needle))
+  assert.ok(found, `${path} does not say: ${needle}`)
+  return found
+}
+const renderWith = (extension, source) => {
+  const cli = join(root, 'node_modules/@markup-carve/carve/dist/cli.js')
+  const args = [cli, 'render', '--extensions', JSON.stringify([extension]), '-']
+  const run = spawnSync(process.execPath, args, { input: source, encoding: 'utf8' })
+  assert.equal(run.status, 0, run.stderr)
+  return run.stdout
+}
+
+test('the include diagnostics cite the clauses that define them', () => {
+  const cited = sentence('references/validation.md', '`include-not-found` requires').match(/C2-[A-Z]-\d{3}/g)
+  const includes = readPinnedSpec('spec/0.2/includes.md').toString()
+  for (const id of cited) assert.ok(includes.includes(`**${id}** `), `${id} is not a clause of the includes chapter`)
+  for (const id of ['C2-N-061', 'C2-N-070']) assert.ok(cited.includes(id), `${id} is not cited`)
+})
+
+test('--report-includes names every command that takes it', () => {
+  const cli = JSON.parse(readPinnedSpec('spec/0.2/data/cli.json').toString())
+  const flag = cli.flags.find(row => row.name === 'report-includes')
+  const text = sentence('references/validation.md', '--report-includes')
+  for (const command of flag.commands) assert.ok(text.includes('`' + command + '`'), `${command} is not named`)
+})
+
+test('a panel without its own number is a target in a numbered figure group', () => {
+  const panel = '{#p}\n```mermaid\na\n```\n^ Panel\n'
+  const extension = 'carve.fencedRender.mermaid'
+  const group = `::: figure\n${panel}:::\n^ Figure #. Group\n\nSee </#p>.\n`
+  assert.match(renderWith(extension, group), /<a href="#p">Figure 1a<\/a>/)
+  assert.match(renderWith(extension, `${panel}\nSee </#p>.\n`), /See &lt;\/#p&gt;\./)
+  const marked = group.replace('^ Panel', '^ Listing #. Panel')
+  assert.match(renderWith(extension, marked), /<figcaption>Listing #\. Panel<\/figcaption>/)
+  assert.match(renderWith(extension, marked.replace('Figure #.', 'Figure.')), /See &lt;\/#p&gt;\./)
+  assert.match(sentence('references/extensions.md', 'without the mark does neither'), /^Outside a figure group/)
+  const panelRule = sentence('references/extensions.md', 'its letter comes from the group')
+  assert.match(panelRule, /`#` in its caption stays text/)
+  assert.match(panelRule, /target only when the group's caption has the mark/)
+})
+
+test('the first tab with `selected` is selected at the start', () => {
+  const tabs = ':::: tabs\n::: tab "A"\nx\n:::\n\n{selected}\n::: tab "B"\ny\n:::\n::::\n'
+  assert.match(renderWith('carve.tabs', tabs), /id="tabs-1-1" checked/)
+  const two = tabs.replace('{selected}', '{selected=false}').replace(/::::\n$/, '\n{selected}\n::: tab "C"\nz\n:::\n::::\n')
+  const html = renderWith('carve.tabs', two)
+  assert.match(html, /id="tabs-1-1" checked/)
+  assert.match(html, /id="tabs-1-2">/)
+  assert.match(sentence('references/extensions.md', '`selected`'), /first tab .* whatever its value, is selected at the start/)
+  assert.match(sentence('references/extensions.md', 'of a single tab are dropped'), /other attributes/)
+})
+
+test('only list and description markers need the quote mark to interrupt', () => {
+  assert.match(render('> - a\n- b\n'), /<li>a\n- b<\/li>/)
+  assert.match(render('> a\n***\n'), /<\/blockquote>\n<hr>/)
+  assert.match(sentence('references/traps-foundations.md', 'C2-B-020'), /list or description marker/)
+  assert.match(sentence('references/traps-foundations.md', 'ends the quote'), /table row/)
+})

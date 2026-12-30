@@ -17,6 +17,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The guides explain which blocks interrupt a paragraph, what makes a list loose, where a link definition ends, and which imports, exports and extensions every engine has (#278, #279).
 - The syntax card says that a caption follows its block without a blank line and that generated heading ids keep their capitals (#287).
 - The README shows the install directory for Claude Code and how to check an installed copy for updates (#289).
+- The guides say which markers need the `>` to interrupt a paragraph in a quote, that a panel of a numbered figure group is a cross-reference target without its own number, that `selected` picks the initial tab, and which commands take `--report-includes`. The include diagnostics cite the right clauses (#292).
 
 ### Improvements
 

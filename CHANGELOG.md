@@ -26,6 +26,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The syntax card shows merged table cells, hard breaks, task lists, numbered captions and pipes in cells (#284, #285).
 - The skill is read against the Carve 0.2.4 spec. It covers charts from tables, attributes of a single tab, the fix for a snippet in a heading id, note labels in the Markdown export, `lint --llms`, and more rules that are off by default (#279, #283, #288).
 - The validation guide covers the lint rule for a pasted Markdown table separator row, and the Node.js version (20.19 or later) and PHP extensions that Carve 0.2.4 needs (#289).
+- The validation guide warns that a separator row left below a `|=` header passes lint and still renders as a row of dashes (#293).
 
 ## [0.2.3] - 2026-12-19
 

@@ -89,9 +89,9 @@ test('lint reports a pasted Markdown separator row by default', () => {
   const short = '| a |\n|--|\n'
   assert.match(lint('| a |\n|---|\n'), /markdown-table-separator-row/)
   assert.equal(lint(short), '')
-  assert.match(lint(short, '--upgrade'), /deprecated-separator-row/)
-  assert.match(lint(short, '--rules', '{"deprecated-separator-row":"on"}'), /deprecated-separator-row/)
-  assert.match(lint(`---\ncarve: 0.1\n---\n\n${short}`), /deprecated-separator-row/)
+  assert.match(lint(short, '--upgrade'), /warning deprecated-separator-row/)
+  assert.match(lint(short, '--rules', '{"deprecated-separator-row":"on"}'), /warning deprecated-separator-row/)
+  assert.match(lint(`---\ncarve: 0.1\n---\n\n${short}`), /warning deprecated-separator-row/)
   const text = sentence('references/validation.md', '`deprecated-separator-row`')
   for (const way of ['--upgrade', '--rules', 'carve: 0.1']) assert.ok(text.includes(`\`${way}\``), way)
 })

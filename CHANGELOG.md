@@ -6,16 +6,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-12-31
+
 ### Fixes
 
-- The syntax card no longer says that `+` continuation lost its 0.1 meaning: a column-0 `+` still attaches a block in list items and quotes.
-- The guides say that `render` and `lint` read the includes of a file from its own directory by default, and that `--no-includes` turns this off.
+- The syntax card no longer says that `+` continuation lost its 0.1 meaning: a column-0 `+` still attaches a block in list items and quotes. The guides also say what a `+` on a marker line joins (#279, #288).
+- The guides say that `render` and `lint` read the includes of a file from its own directory by default, and that `--no-includes` turns this off (#288).
+- The MCP routing table names `carve_upgrade` instead of `carve_migrate`, which does not exist. Rules that the engine contradicts are corrected: numbered captions, the space after `|=`, `%%` inside a word, quote continuation and the include diagnostics (#285).
+- Unknown snippet names are reported by `render`, not by `lint`. Captions also attach to quotes, figure groups and code includes, and an empty list item, description or term is written with a comment (#283).
+- The guides explain which blocks interrupt a paragraph, what makes a list loose, where a link definition ends, and which imports, exports and extensions every engine has (#278, #279).
+- The syntax card says that a caption follows its block without a blank line and that generated heading ids keep their capitals (#287).
 - The README shows the install directory for Claude Code and how to check an installed copy for updates (#289).
-- The validation guide covers the lint rule for a pasted Markdown table separator row, and the Node.js version and PHP extensions that releases after 0.2.3 need (#289).
 
 ### Improvements
 
-- The skill is read against the current Carve spec. It covers charts from tables, attributes of a single tab, the fix for a snippet in a heading id, note labels in the Markdown export, and more rules that are off by default.
+- The syntax card shows merged table cells, hard breaks, task lists, numbered captions and pipes in cells (#284, #285).
+- The skill is read against the current Carve spec. It covers charts from tables, attributes of a single tab, the fix for a snippet in a heading id, note labels in the Markdown export, `lint --llms`, and more rules that are off by default (#279, #283, #288).
+- Behavior that changes after Carve 0.2.3 is marked as such: line breaks in table cells, quotes behind a colon, the language of a reference, page breaks in pasted documents, and the cap of 1,000 includes with its `count` option (#281, #283, #288).
+- The validation guide covers the lint rule for a pasted Markdown table separator row, and the Node.js version and PHP extensions that releases after 0.2.3 need (#289).
 
 ## [0.2.3] - 2026-12-19
 

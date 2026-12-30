@@ -4,7 +4,13 @@ A skill for agents that write, review, validate, and migrate Carve 0.2 documents
 
 ## Install
 
-Clone the skill into your agent's skill directory. For Codex:
+Clone the skill into your agent's skill directory. For Claude Code:
+
+```sh
+git clone https://github.com/markup-carve/carve-skill.git ~/.claude/skills/carve-authoring
+```
+
+For Codex:
 
 ```sh
 git clone https://github.com/markup-carve/carve-skill.git ~/.codex/skills/carve-authoring
@@ -15,6 +21,16 @@ Keep `SKILL.md`, `references/`, and `agents/` together. The skill has no runtime
 ```sh
 npm i -g @markup-carve/carve@0.2.3
 ```
+
+## Update
+
+Compare an installed copy with the latest release, then run `git pull` there when an update is available:
+
+```sh
+node ~/.claude/skills/carve-authoring/scripts/check-installed-version.mjs --root ~/.claude/skills/carve-authoring
+```
+
+Without `--root`, the script checks the Codex directory above.
 
 ## Usage
 

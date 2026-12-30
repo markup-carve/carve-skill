@@ -18,6 +18,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The syntax card says that a caption follows its block without a blank line and that generated heading ids keep their capitals (#287).
 - The README shows the install directory for Claude Code and how to check an installed copy for updates (#289).
 - The guides say which markers need the `>` to interrupt a paragraph in a quote, that a panel of a numbered figure group is a cross-reference target without its own number, that `selected` picks the initial tab, and which commands take `--report-includes`. The include diagnostics cite the right clauses (#292).
+- The validation guide says that all three engines ship the Git diff and merge drivers, and which `php-collective/djot` version carve-php needs (#290).
 
 ### Improvements
 

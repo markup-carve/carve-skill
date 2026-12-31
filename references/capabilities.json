@@ -3,8 +3,8 @@
   "dialect": "Carve 0.2.4",
   "status": "spec and engines published",
   "spec": "markup-carve/carve 0.2.4 b95d5dd1d2c14bb4a4bb9f4932947162836a88fa spec/0.2",
-  "referenceEngine": "@markup-carve/carve 0.2.4",
-  "cli": "carve (installed package @markup-carve/carve 0.2.4)",
+  "referenceEngine": "@markup-carve/carve 0.2.5",
+  "cli": "carve (installed package @markup-carve/carve 0.2.5)",
   "api": "@markup-carve/carve (package root); entries ./node, ./import, ./export, ./extensions",
   "html": true,
   "carveWriter": true,
@@ -88,6 +88,6 @@
   },
   "specCommit": "b95d5dd1d2c14bb4a4bb9f4932947162836a88fa",
   "astSpecUrl": "https://github.com/markup-carve/carve/blob/0.2.4/spec/0.2/ast.md",
-  "cliInstall": "npm i -g @markup-carve/carve@0.2.4",
+  "cliInstall": "npm i -g @markup-carve/carve@0.2.5",
   "specTag": "0.2.4"
 }

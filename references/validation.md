@@ -1,6 +1,6 @@
 # Validate Carve 0.2
 
-The authority is the pinned 0.2.4 [tooling contract](https://github.com/markup-carve/carve/blob/0.2.4/spec/0.2/tooling.md), [writer and lint chapter](https://github.com/markup-carve/carve/blob/0.2.4/spec/0.2/writer.md), and [lint catalog](https://github.com/markup-carve/carve/blob/0.2.4/spec/0.2/data/lint-rules.json). Use a 0.2.4 engine. Install it with the exact command in [capabilities](capabilities.json) and invoke `carve`, or `node dist/cli.js` from that built carve-js checkout. The package needs Node.js 20.19 or newer. carve-php needs the PHP extensions `ctype` and `mbstring`.
+The authority is the pinned 0.2.4 [tooling contract](https://github.com/markup-carve/carve/blob/0.2.4/spec/0.2/tooling.md), [writer and lint chapter](https://github.com/markup-carve/carve/blob/0.2.4/spec/0.2/writer.md), and [lint catalog](https://github.com/markup-carve/carve/blob/0.2.4/spec/0.2/data/lint-rules.json). Use carve-js 0.2.5. Install it with the exact command in [capabilities](capabilities.json) and invoke `carve`, or `node dist/cli.js` from that built carve-js checkout. The package needs Node.js 20.19 or newer. carve-php needs the PHP extensions `ctype` and `mbstring`.
 
 ```sh
 carve lint page.crv

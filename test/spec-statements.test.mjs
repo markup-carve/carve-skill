@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import test from 'node:test'
-import { render } from '@markup-carve/carve'
+import { format, render } from '@markup-carve/carve'
 import { readPinnedSpec } from '../scripts/pinned-spec.mjs'
 
 const root = resolve(import.meta.dirname, '..')
@@ -101,4 +101,17 @@ test('only list and description markers need the quote mark to interrupt', () =>
   assert.match(render('> a\n***\n'), /<\/blockquote>\n<hr>/)
   assert.match(sentence('references/traps-foundations.md', 'C2-B-020'), /list or description marker/)
   assert.match(sentence('references/traps-foundations.md', 'ends the quote'), /table row/)
+})
+
+test('a link definition takes its title and attributes on its own line', () => {
+  const html = '<p><a href="/u" title="T" class="c">a</a></p>'
+  for (const tail of [' "T" {.c}', '\n  "T"\n  {.c}', '\n  "T" {.c}']) {
+    const source = `[a]: /u${tail}\n\n[a][]\n`
+    assert.equal(render(source).trim(), html)
+    assert.equal(format(source), '{.c}\n[a]: /u "T"\n\n[a][]\n')
+  }
+  for (const path of ['references/syntax.md', 'references/traps-structure-references.md']) {
+    assert.match(sentence(path, '`[a]: /u "T" {.c}`'), /on its own line/)
+  }
+  assert.match(sentence('references/syntax.md', '`fmt` writes that title'), /attributes above/)
 })

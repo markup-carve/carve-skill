@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import test from 'node:test'
-import { render } from '@markup-carve/carve'
+import { format, render } from '@markup-carve/carve'
 import { readPinnedSpec } from '../scripts/pinned-spec.mjs'
 
 const root = resolve(import.meta.dirname, '..')
@@ -101,4 +101,43 @@ test('only list and description markers need the quote mark to interrupt', () =>
   assert.match(render('> a\n***\n'), /<\/blockquote>\n<hr>/)
   assert.match(sentence('references/traps-foundations.md', 'C2-B-020'), /list or description marker/)
   assert.match(sentence('references/traps-foundations.md', 'ends the quote'), /table row/)
+})
+
+test('a link definition takes its title and attributes on its own line', () => {
+  const html = '<p><a href="/u" title="T" class="c">a</a></p>'
+  for (const tail of [' "T" {.c}', '\n  "T"\n  {.c}', '\n  "T" {.c}']) {
+    const source = `[a]: /u${tail}\n\n[a][]\n`
+    assert.equal(render(source).trim(), html)
+    assert.equal(format(source), '{.c}\n[a]: /u "T"\n\n[a][]\n')
+  }
+  for (const path of ['references/syntax.md', 'references/traps-structure-references.md']) {
+    assert.match(sentence(path, '`[a]: /u "T" {.c}`'), /on its own line/)
+  }
+  assert.match(sentence('references/syntax.md', '`fmt` writes that title'), /attributes above/)
+})
+
+test('the syntax card covers literal hyphens, names, URLs and code titles', () => {
+  const card = readFileSync(join(root, 'references/syntax.md'), 'utf8')
+  const shown = (source, html) => {
+    assert.ok(card.includes(source), `syntax.md does not show ${source}`)
+    assert.equal(render(source + '\n').trim(), html)
+  }
+  shown('`--flag`', '<p><code>--flag</code></p>')
+  assert.match(render('--flag\n'), /–flag/)
+  shown('<https://example.com>', '<p><a href="https://example.com">https://example.com</a></p>')
+  assert.equal(render('https://example.com\n').trim(), '<p>https://example.com</p>')
+  shown('\\#tag', '<p>#tag</p>')
+  assert.match(render('#tag @name\n'), /class="tag".*class="mention"/)
+  assert.ok(card.includes('```js "Title"'))
+  assert.match(render('```js "Title"\nx\n```\n'), /<pre title="Title">/)
+  assert.match(render('. a\n. b\n'), /<ol>\s*<li>a<\/li>\s*<li>b<\/li>/)
+  assert.ok(card.includes('`. Item` counts by itself'))
+})
+
+test('the syntax card names exactly the admonitions', () => {
+  const named = sentence('references/syntax.md', 'are admonitions').match(/`[a-z]+`/g).map(name => name.slice(1, -1))
+  const clause = /\*\*C2-B-127\*\*(.*?)give an admonition/.exec(readPinnedSpec('spec/0.2/syntax-blocks.md').toString())[1]
+  assert.deepEqual(named, clause.match(/`[a-z]+`/g).map(name => name.slice(1, -1)))
+  for (const name of named) assert.match(render(`::: ${name}\nx\n:::\n`), /<aside class="admonition/)
+  assert.match(render('::: caution\nx\n:::\n'), /<div class="caution">/)
 })

@@ -19,7 +19,7 @@ This card summarizes the 0.2.4 [block](https://github.com/markup-carve/carve/blo
 | Attribute span | `[text]{.class}` |
 | Raw HTML | `` `<b>x</b>`{=html} ``; host must enable it |
 
-Bare `_`, `~`, and `=` are literal. Brace emphasis and strong inside words. Backslash escapes ASCII punctuation. Code spans preserve line breaks. They trim line-end spaces and one padding space beside a literal backtick. A backslash at a line end is a hard break; two trailing spaces are not. The inline chapter covers pairing, references, symbols, citations, and typography.
+Bare `_`, `~`, and `=` are literal. Brace emphasis and strong inside words. Backslash escapes ASCII punctuation. Code spans preserve line breaks. They trim line-end spaces and one padding space beside a literal backtick. A backslash at a line end is a hard break; two trailing spaces are not. Two or more hyphens become dashes (`-->` an arrow), so put `--flag` in a code span. A bare URL stays text: write `<https://example.com>`. `#tag` and `@name` become a tag and a mention; escape as `\#tag`.
 
 ## Blocks
 
@@ -39,7 +39,7 @@ A paragraph with /emphasis/ and *strong text*.
 ***
 ```
 
-A heading may also use `#` through `######`. Most block openers need a blank line after paragraph text. Table rows, star breaks, and code, div, or comment fences can interrupt. A list marker interrupts only inside an open list, description or footnote. An attribute line attaches to the next eligible block when no blank line separates them.
+A heading may also use `#` through `######`. Most block openers need a blank line after paragraph text. Table rows, star breaks, and code, div, or comment fences can interrupt. A list marker interrupts only inside an open list, description or footnote.
 
 ## Lists and descriptions
 
@@ -54,7 +54,7 @@ A heading may also use `#` through `######`. Most block openers need a blank lin
 : Definition
 ```
 
-List markers need content unless `+` supplies it from the next line. Indent later blocks to the content column; a `::` term continues only with deeper indentation. Only blanks between items loosen lists. A standalone `+` inside one item leaves it tight. Ordered markers may be decimal, alphabetic, or Roman; an uppercase marker with a dot needs two spaces, `A.  Item`; see the [block chapter](https://github.com/markup-carve/carve/blob/0.2.4/spec/0.2/syntax-blocks.md). An effective column-0 `+` attaches the next eligible block to an open list item or quote; otherwise it is text.
+Indent later blocks to the content column; a `::` term continues only with deeper indentation. Ordered markers may be decimal, alphabetic, or Roman; `. Item` counts by itself, and an uppercase marker with a dot needs two spaces, `A.  Item`.
 
 ## Fences and divs
 
@@ -68,7 +68,7 @@ An admonition.
 :::
 ````
 
-Backtick fences make code. Write the language directly behind the opener. Colon fences make divs; `::: |` and `::: \` are line-preserving forms. A div name may touch the colons (`:::note`) and a fence line may end with attributes (`::: note {#x}`, C2-B-254), but `fmt` writes `::: note` with the attributes above it; write that. A raw HTML fence, ` ```=html `, renders raw only if the host allows it. Comment blocks use `%%%`. Line numbers and highlights are block attributes the host reads, `{.line-numbers data-line-start=10 data-highlight=1,3-5}` (C2-H-211 to C2-H-213).
+Backtick fences make code. Write the language directly behind the opener, then an optional title: ` ```js "Title" `. Colon fences make divs; `note`, `tip`, `warning`, `danger`, `info`, `success`, `example` and `quote` are admonitions; `::: |` and `::: \` are line-preserving forms. A div name may touch the colons (`:::note`) and a fence line may end with attributes (`::: note {#x}`, C2-B-254), but `fmt` writes `::: note` with the attributes above it; write that. A raw HTML fence, ` ```=html `, renders raw only if the host allows it. Comment blocks use `%%%`. Line numbers and highlights are block attributes the host reads, `{.line-numbers data-line-start=10 data-highlight=1,3-5}` (C2-H-211 to C2-H-213).
 
 ## Tables and captions
 
@@ -95,7 +95,7 @@ An introduction.
 Read [guide][].
 ```
 
-An attribute line stands directly above its block; a heading's `{#id}` goes there too, never behind the heading text. Without one, the id keeps the capitals: link `== Battery Types` as `</#Battery-Types>`. Definitions need a block boundary at column 0 outside every container. Link definitions own their indented title and attributes, together or on consecutive lines, title first. Indent abbreviation continuations. Includes like `{{ chapter.crv #intro }}` need a resolver and root. `{{ #intro }}` with no path is reserved: it renders as text and lint reports `reserved-syntax`. See [includes](https://github.com/markup-carve/carve/blob/0.2.4/spec/0.2/includes.md).
+An attribute line stands directly above its block; a heading's `{#id}` goes there too, never behind the heading text. Without one, the id keeps the capitals: link `== Battery Types` as `</#Battery-Types>`. Definitions need a block boundary at column 0 outside every container. A link definition takes its title and attributes on its own line, `[a]: /u "T" {.c}`, or indented below, title first. `fmt` writes that title on the line and the attributes above it. Indent abbreviation continuations. Includes like `{{ chapter.crv #intro }}` need a resolver and root. `{{ #intro }}` with no path is reserved: it renders as text and lint reports `reserved-syntax`. See [includes](https://github.com/markup-carve/carve/blob/0.2.4/spec/0.2/includes.md).
 
 ## Snippets
 
@@ -160,7 +160,7 @@ Line 1 may open frontmatter with a bare `---`. After line 1, `---` plus any ASCI
 
 ## Changed in 0.2
 
-Bare underline/strike/highlight, hyphen or underscore thematic breaks, tilde code fences, and GFM separator headers no longer have their 0.1 meanings. A column-0 `+` still attaches in items and quotes, but not in descriptions or footnotes (C2-B-242). Captions and terms require deeper indentation for continuation. Paragraphs and open line-block stanzas can take lazy lines. An unowned heading, quote, attribute line or definition ends the stanza (C2-B-024). See [migration](traps-migration.md).
+Bare underline/strike/highlight, hyphen or underscore thematic breaks, tilde code fences, and GFM separator headers no longer have their 0.1 meanings. A column-0 `+` still attaches in items and quotes, but not in descriptions or footnotes (C2-B-242). Paragraphs and open line-block stanzas can take lazy lines. An unowned heading, quote, attribute line or definition ends the stanza (C2-B-024). See [migration](traps-migration.md).
 
 ## Rendered example
 

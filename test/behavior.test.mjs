@@ -109,3 +109,10 @@ test('capability probes identify the installed engine revision', () => {
   assert.equal(capabilities.testedRevision, installed.version)
   assert.equal(installed.resolved, `https://registry.npmjs.org/@markup-carve/carve/-/carve-${capabilities.testedRevision}.tgz`)
 })
+
+test('the capabilities name every entry of the installed package', () => {
+  const capabilities = JSON.parse(readFileSync(join(root, 'references/capabilities.json'), 'utf8'))
+  const installed = JSON.parse(readFileSync(join(root, 'node_modules/@markup-carve/carve/package.json'), 'utf8'))
+  const entries = Object.keys(installed.exports).filter((entry) => entry !== '.' && entry !== './package.json')
+  assert.deepEqual(capabilities.api.match(/\.\/[a-z]+/g).sort(), entries.sort())
+})

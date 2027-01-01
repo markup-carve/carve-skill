@@ -5,7 +5,7 @@
   "spec": "markup-carve/carve 0.2.4 b95d5dd1d2c14bb4a4bb9f4932947162836a88fa spec/0.2",
   "referenceEngine": "@markup-carve/carve 0.2.5",
   "cli": "carve (installed package @markup-carve/carve 0.2.5)",
-  "api": "@markup-carve/carve (package root); entries ./node, ./import, ./export, ./extensions",
+  "api": "@markup-carve/carve (package root); entries ./node, ./import, ./export, ./extensions, ./prettier, ./upgrade",
   "html": true,
   "carveWriter": true,
   "htmlImport": true,

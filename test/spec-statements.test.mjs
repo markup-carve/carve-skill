@@ -115,3 +115,29 @@ test('a link definition takes its title and attributes on its own line', () => {
   }
   assert.match(sentence('references/syntax.md', '`fmt` writes that title'), /attributes above/)
 })
+
+test('the syntax card covers literal hyphens, names, URLs and code titles', () => {
+  const card = readFileSync(join(root, 'references/syntax.md'), 'utf8')
+  const shown = (source, html) => {
+    assert.ok(card.includes(source), `syntax.md does not show ${source}`)
+    assert.equal(render(source + '\n').trim(), html)
+  }
+  shown('`--flag`', '<p><code>--flag</code></p>')
+  assert.match(render('--flag\n'), /–flag/)
+  shown('<https://example.com>', '<p><a href="https://example.com">https://example.com</a></p>')
+  assert.equal(render('https://example.com\n').trim(), '<p>https://example.com</p>')
+  shown('\\#tag', '<p>#tag</p>')
+  assert.match(render('#tag @name\n'), /class="tag".*class="mention"/)
+  assert.ok(card.includes('```js "Title"'))
+  assert.match(render('```js "Title"\nx\n```\n'), /<pre title="Title">/)
+  assert.match(render('. a\n. b\n'), /<ol>\s*<li>a<\/li>\s*<li>b<\/li>/)
+  assert.ok(card.includes('`. Item` counts by itself'))
+})
+
+test('the syntax card names exactly the admonitions', () => {
+  const named = sentence('references/syntax.md', 'are admonitions').match(/`[a-z]+`/g).map(name => name.slice(1, -1))
+  const clause = /\*\*C2-B-127\*\*(.*?)give an admonition/.exec(readPinnedSpec('spec/0.2/syntax-blocks.md').toString())[1]
+  assert.deepEqual(named, clause.match(/`[a-z]+`/g).map(name => name.slice(1, -1)))
+  for (const name of named) assert.match(render(`::: ${name}\nx\n:::\n`), /<aside class="admonition/)
+  assert.match(render('::: caution\nx\n:::\n'), /<div class="caution">/)
+})

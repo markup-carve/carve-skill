@@ -53,7 +53,7 @@
     "lintRules": "spec/0.2/data/lint-rules.json"
   },
   "testedEngine": "@markup-carve/carve",
-  "testedRevision": "0.2.4",
+  "testedRevision": "0.2.5",
   "features": {
     "plus_is_text": {
       "clause": "C2-B-059",
